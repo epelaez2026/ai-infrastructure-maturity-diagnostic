@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Header from './Header'
 import Submenu from './Submenu'
 
@@ -17,6 +17,19 @@ export const LayoutWrapper: React.FC<LayoutWrapperProps> = ({
   menuOpen,
   onMenuToggle,
 }) => {
+  useEffect(() => {
+    const handleEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && menuOpen) {
+        onMenuToggle()
+      }
+    }
+
+    window.addEventListener('keydown', handleEscapeKey)
+    return () => {
+      window.removeEventListener('keydown', handleEscapeKey)
+    }
+  }, [menuOpen, onMenuToggle])
+
   return (
     <div className="layout">
       <Header menuOpen={menuOpen} onMenuToggle={onMenuToggle} />

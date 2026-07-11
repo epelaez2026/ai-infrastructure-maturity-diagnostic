@@ -247,6 +247,18 @@
     outline-offset: 2px;
   }
 
+  .header-hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  .header-hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header-hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+
   .layout-submenu {
     flex-wrap: wrap;
     height: auto;

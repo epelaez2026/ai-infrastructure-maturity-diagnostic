@@ -30,11 +30,10 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, onMenuToggle }) => {
         ))}
       </div>
       <button
-        className="header-hamburger"
+        className={`header-hamburger ${menuOpen ? 'open' : ''}`}
         onClick={onMenuToggle}
         aria-label="Toggle navigation menu"
         aria-expanded={menuOpen}
-        style={{ display: 'none' }} // will be shown via CSS @media
       >
         <span></span>
         <span></span>
