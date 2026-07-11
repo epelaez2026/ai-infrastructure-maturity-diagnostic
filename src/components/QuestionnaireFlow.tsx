@@ -83,7 +83,7 @@ export function QuestionnaireFlow({ onComplete, onCancel }: QuestionnaireFlowPro
 
           <div className="questionnaire-actions">
             <button
-              onClick={handleCancel}
+              onClick={onCancel}
               className="button button-secondary"
               aria-label="Cancel assessment"
             >
