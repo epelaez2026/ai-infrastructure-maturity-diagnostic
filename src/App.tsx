@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { rubric, scoreAssessment } from './core'
-import { QuestionnaireFlow } from './components'
+import { QuestionnaireFlow, MaturityRadar, CapabilityHeatmap } from './components'
 import type { CapabilityResponse, AssessmentResult } from './core/types'
 
 type AppStep = 'intro' | 'questionnaire' | 'results'
@@ -120,6 +120,8 @@ function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset:
             </div>
           </div>
 
+          <MaturityRadar result={result} />
+
           <div className="results-binding-constraint">
             <h2>Starting Point</h2>
             <p className="binding-constraint-label">{result.bindingConstraint.capabilityName}</p>
@@ -131,6 +133,8 @@ function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset:
               infrastructure transformation.
             </p>
           </div>
+
+          <CapabilityHeatmap result={result} />
 
           <div className="results-areas">
             <h2>Maturity by Transformation Area</h2>
