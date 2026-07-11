@@ -1,76 +1,193 @@
 import { useState } from 'react'
-import { rubric, scoreAssessment, validateResponses } from './core'
+import { rubric, scoreAssessment } from './core'
+import { QuestionnaireFlow } from './components'
+import type { CapabilityResponse, AssessmentResult } from './core/types'
+
+type AppStep = 'intro' | 'questionnaire' | 'results'
 
 function App() {
-  const [responses, setResponses] = useState<Record<string, { current: number; target: number }>>({})
-  const [result, setResult] = useState<any>(null)
-  const [step, setStep] = useState<'intro' | 'questionnaire' | 'results'>('intro')
+  const [step, setStep] = useState<AppStep>('intro')
+  const [result, setResult] = useState<AssessmentResult | null>(null)
 
   const handleStartAssessment = () => {
     setStep('questionnaire')
   }
 
-  const handleSubmitResponses = () => {
+  const handleQuestionnaireComplete = (responses: CapabilityResponse[]) => {
     try {
-      validateResponses(responses)
       const scoringResult = scoreAssessment(rubric, responses)
       setResult(scoringResult)
       setStep('results')
     } catch (error) {
-      alert(`Validation error: ${error instanceof Error ? error.message : 'Unknown error'}`)
+      alert(`Error processing assessment: ${error instanceof Error ? error.message : 'Unknown error'}`)
     }
   }
 
+  const handleCancelQuestionnaire = () => {
+    setStep('intro')
+  }
+
   const handleReset = () => {
-    setResponses({})
     setResult(null)
     setStep('intro')
   }
 
   return (
     <div className="app">
-      {step === 'intro' && (
-        <div className="intro-screen">
-          <h1>AI Infrastructure Maturity Self-Diagnostic</h1>
-          <p>
-            Assess your organization's AI-infrastructure readiness in a few minutes.
-            This diagnostic is indicative — a starting point for a conversation with DXC.
-          </p>
-          <button onClick={handleStartAssessment}>Begin Assessment</button>
-        </div>
-      )}
+      {step === 'intro' && <IntroScreen onStart={handleStartAssessment} />}
 
       {step === 'questionnaire' && (
-        <div className="questionnaire-screen">
-          <h2>Assessment Questionnaire</h2>
-          <p>Rate your organization's current state and desired 1–3-year target for each capability.</p>
-
-          {/* Phase 2: iterate on questionnaire flow here */}
-          <div className="placeholder">
-            Questionnaire form (14 capabilities, 0–5 scales for current & target) — Phase 2
-          </div>
-
-          <button onClick={handleSubmitResponses}>View Results</button>
-        </div>
+        <QuestionnaireFlow onComplete={handleQuestionnaireComplete} onCancel={handleCancelQuestionnaire} />
       )}
 
-      {step === 'results' && result && (
-        <div className="results-screen">
-          <h2>Your Maturity Assessment Results</h2>
-
-          {/* Phase 2: results visualization (radar, heatmap, recommendations) */}
-          <div className="placeholder">
-            Results dashboard (radar chart, capability heatmap, binding constraint, recommendations) — Phase 2
-          </div>
-
-          <pre style={{ fontSize: '12px', overflow: 'auto', marginTop: '20px' }}>
-            {JSON.stringify(result, null, 2)}
-          </pre>
-
-          <button onClick={handleReset}>Start Over</button>
-        </div>
-      )}
+      {step === 'results' && result && <ResultsScreen result={result} onReset={handleReset} />}
     </div>
+  )
+}
+
+function IntroScreen({ onStart }: { onStart: () => void }) {
+  return (
+    <section className="screen intro-screen">
+      <div className="screen-container">
+        <div className="intro-content">
+          <h1 className="intro-title">AI Infrastructure Maturity Self-Diagnostic</h1>
+
+          <p className="intro-subtitle">
+            Assess your organization's AI-infrastructure readiness in a few minutes and receive indicative
+            guidance.
+          </p>
+
+          <div className="intro-features">
+            <h2>What You'll Get</h2>
+            <ul>
+              <li>Assessment across 14 key AI infrastructure capabilities</li>
+              <li>Visual comparison of current vs. target maturity</li>
+              <li>Identification of key transformation priorities</li>
+              <li>Directional recommendations for advancement</li>
+              <li>Downloadable 2-page summary report</li>
+            </ul>
+          </div>
+
+          <div className="intro-disclaimer">
+            <p>
+              <strong>Indicative, not definitive.</strong> This self-diagnostic is a starting point for a
+              conversation with DXC. A real maturity assessment requires evidence validation through interviews and
+              workshops.
+            </p>
+          </div>
+
+          <button onClick={onStart} className="button button-primary intro-button">
+            Begin Assessment
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset: () => void }) {
+  return (
+    <section className="screen results-screen">
+      <div className="screen-container">
+        <div className="results-content">
+          <h1 className="results-title">Your Maturity Assessment Results</h1>
+
+          <div className="results-disclaimer">
+            <p>
+              These results are <strong>indicative</strong> and provide a starting point for a conversation about
+              your AI infrastructure maturity. A detailed assessment requires evidence validation through interviews
+              and workshops.
+            </p>
+          </div>
+
+          <div className="results-summary">
+            <div className="summary-card">
+              <h2>Overall Maturity</h2>
+              <div className="summary-level">{result.overallTier.name}</div>
+              <div className="summary-score">{result.overallCurrent.toFixed(1)} / 5</div>
+            </div>
+
+            <div className="summary-card">
+              <h2>Target Maturity</h2>
+              <div className="summary-level">{result.overallTier.name}</div>
+              <div className="summary-score">{result.overallTarget.toFixed(1)} / 5</div>
+            </div>
+
+            <div className="summary-card">
+              <h2>Transformation Gap</h2>
+              <div className="summary-level">Priority</div>
+              <div className="summary-score">{result.overallGap.toFixed(1)} levels</div>
+            </div>
+          </div>
+
+          <div className="results-binding-constraint">
+            <h2>Starting Point</h2>
+            <p className="binding-constraint-label">{result.bindingConstraint.capabilityName}</p>
+            <p className="binding-constraint-detail">
+              Current maturity: <strong>{result.bindingConstraint.current}</strong>
+            </p>
+            <p className="binding-constraint-description">
+              This capability has the lowest current maturity and is a natural starting point for your AI
+              infrastructure transformation.
+            </p>
+          </div>
+
+          <div className="results-areas">
+            <h2>Maturity by Transformation Area</h2>
+            <div className="areas-grid">
+              {result.areas.map((area) => (
+                <div key={area.code} className="area-card">
+                  <h3>{area.name}</h3>
+                  <div className="area-metrics">
+                    <div className="metric">
+                      <span className="metric-label">Current</span>
+                      <span className="metric-value">{area.currentAvg.toFixed(1)}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="metric-label">Target</span>
+                      <span className="metric-value">{area.targetAvg.toFixed(1)}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="metric-label">Gap</span>
+                      <span className="metric-value">{area.gapAvg.toFixed(1)}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="results-priorities">
+            <h2>Transformation Priorities (by gap size)</h2>
+            <ol className="priorities-list">
+              {result.priorities.slice(0, 5).map((priority, idx) => (
+                <li key={priority.capabilityId} className="priority-item">
+                  <span className="priority-rank">#{idx + 1}</span>
+                  <div className="priority-content">
+                    <p className="priority-name">{priority.capabilityName}</p>
+                    <p className="priority-detail">
+                      Current: {priority.current} → Target: {priority.target} (gap: {priority.gap})
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {result.priorities.length > 5 && (
+              <p className="priorities-more">+{result.priorities.length - 5} more priorities</p>
+            )}
+          </div>
+
+          <div className="results-actions">
+            <button onClick={onReset} className="button button-primary">
+              Start New Assessment
+            </button>
+            <button className="button button-secondary" disabled>
+              Download PDF Report (coming soon)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
