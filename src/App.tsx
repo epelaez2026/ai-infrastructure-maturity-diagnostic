@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import { rubric, scoreAssessment } from './core'
 import { QuestionnaireFlow, MaturityRadar, CapabilityHeatmap } from './components'
+import { LayoutWrapper } from './components/Layout'
+import './styles/layout.css'
 import type { CapabilityResponse, AssessmentResult } from './core/types'
 
 type AppStep = 'intro' | 'questionnaire' | 'results'
+type CurrentPage = 'selfDiagnostic' | 'clearfoundation' | 'faqs'
 
 function App() {
+  const [currentPage, setCurrentPage] = useState<CurrentPage>('selfDiagnostic')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [step, setStep] = useState<AppStep>('intro')
   const [result, setResult] = useState<AssessmentResult | null>(null)
 
@@ -32,16 +37,76 @@ function App() {
     setStep('intro')
   }
 
+  const handleSubmenuClick = (page: CurrentPage) => {
+    setCurrentPage(page)
+    setMenuOpen(false)
+    // Reset questionnaire state when changing pages
+    setStep('intro')
+    setResult(null)
+  }
+
+  const handleMenuToggle = () => {
+    setMenuOpen(!menuOpen)
+  }
+
+  const renderContent = () => {
+    switch (currentPage) {
+      case 'selfDiagnostic':
+        return (
+          <div className="app">
+            {step === 'intro' && <IntroScreen onStart={handleStartAssessment} />}
+
+            {step === 'questionnaire' && (
+              <QuestionnaireFlow onComplete={handleQuestionnaireComplete} onCancel={handleCancelQuestionnaire} />
+            )}
+
+            {step === 'results' && result && <ResultsScreen result={result} onReset={handleReset} />}
+          </div>
+        )
+      case 'clearfoundation':
+        return <ClearfoundationPage />
+      case 'faqs':
+        return <FAQsPage />
+      default:
+        return null
+    }
+  }
+
   return (
-    <div className="app">
-      {step === 'intro' && <IntroScreen onStart={handleStartAssessment} />}
+    <LayoutWrapper
+      activeSubmenuItem={currentPage}
+      onSubmenuClick={handleSubmenuClick}
+      menuOpen={menuOpen}
+      onMenuToggle={handleMenuToggle}
+    >
+      {renderContent()}
+    </LayoutWrapper>
+  )
+}
 
-      {step === 'questionnaire' && (
-        <QuestionnaireFlow onComplete={handleQuestionnaireComplete} onCancel={handleCancelQuestionnaire} />
-      )}
+function ClearfoundationPage() {
+  return (
+    <section className="screen">
+      <div className="screen-container">
+        <div className="intro-content">
+          <h1>ClearFoundation Assessment</h1>
+          <p>ClearFoundation Assessment page coming soon.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-      {step === 'results' && result && <ResultsScreen result={result} onReset={handleReset} />}
-    </div>
+function FAQsPage() {
+  return (
+    <section className="screen">
+      <div className="screen-container">
+        <div className="intro-content">
+          <h1>Frequently Asked Questions</h1>
+          <p>FAQs page coming soon.</p>
+        </div>
+      </div>
+    </section>
   )
 }
 
