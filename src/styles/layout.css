@@ -164,6 +164,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   background-color: var(--color-surface-muted);
+  padding: 0;
   scrollbar-width: thin;
   scrollbar-color: #ccc transparent;
 }
