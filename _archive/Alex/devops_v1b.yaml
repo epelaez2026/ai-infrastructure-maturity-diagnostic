@@ -1,0 +1,625 @@
+version: devops-v1b
+model: gpt-4.1-mini
+variant: b
+generated_by: scripts/generate_rubric.py
+domains:
+- code: STRATEGY_GOVERNANCE
+  name: Strategy & Governance
+  description: Strategic direction for DevOps and platform engineering, ownership of standards, decision rights, and how engineering
+    decisions are made and enforced.
+  criteria:
+  - code: STRATEGY_GOVERNANCE.DECISION_MAKING
+    name: Engineering Decision Making
+    description: How engineering decisions are made, documented, and enforced across teams and platforms.
+    descriptors:
+      1: Decisions are made ad hoc by individual teams without documented rationale or cross-team visibility.
+      2: Some key engineering decisions are documented in team wikis but lack consistent enforcement or cross-team alignment.
+      3: Engineering decisions affecting multiple teams are documented in a shared repository with assigned owners and periodic
+        reviews.
+      4: A formal decision framework exists with clear decision rights, documented trade-offs, and automated enforcement where
+        possible for new services.
+      5: Decision frameworks are continuously updated based on metrics and feedback, with automated policy enforcement spanning
+        both new and legacy services.
+    evidence_signals:
+    - decision records or ADRs
+    - mentions of decision owners or councils
+    - references to enforcement tools or policy engines
+    - examples of cross-team decision alignment
+    - discussion of decision review cadence
+  - code: STRATEGY_GOVERNANCE.STANDARD_OWNERSHIP
+    name: Standards Ownership and Evolution
+    description: Ownership, maintenance, and evolution of engineering standards and best practices across the organisation.
+    descriptors:
+      1: No clear ownership of engineering standards; teams create their own practices independently.
+      2: Standards exist informally within teams but lack organisation-wide visibility or ownership.
+      3: A designated team or role owns core engineering standards with a published repository and periodic updates.
+      4: Standards ownership includes a formal process for proposing, reviewing, and approving changes involving multiple
+        stakeholders.
+      5: Standards evolve through data-driven feedback loops, with automated compliance checks integrated into CI/CD pipelines.
+    evidence_signals:
+    - mentions of standards owners or committees
+    - references to standards documentation
+    - examples of standards review or update processes
+    - tools enforcing standards compliance
+    - feedback mechanisms for standards improvement
+  - code: STRATEGY_GOVERNANCE.STRATEGIC_ALIGNMENT
+    name: Strategic Alignment of DevOps Initiatives
+    description: How DevOps and platform engineering initiatives align with broader business and technology strategy.
+    descriptors:
+      1: DevOps efforts are isolated projects without clear connection to business goals or technology strategy.
+      2: Some DevOps initiatives reference business objectives but lack consistent alignment or prioritisation.
+      3: DevOps and platform roadmaps are explicitly linked to business and technology strategies with stakeholder input.
+      4: Strategic alignment is reviewed regularly with measurable outcomes tracked and communicated across teams.
+      5: DevOps strategy adapts dynamically to business changes using real-time metrics and feedback from platform usage.
+    evidence_signals:
+    - roadmaps linking DevOps to business goals
+    - stakeholder meeting notes
+    - metrics tracking DevOps impact
+    - examples of strategy reviews
+    - platform usage feedback loops
+- code: INFRASTRUCTURE_IAC
+  name: Infrastructure & Infrastructure-as-Code
+  description: Adoption and maturity of IaC, shared module quality, account hygiene, drift management, and the lifecycle of
+    infrastructure changes.
+  criteria:
+  - code: INFRASTRUCTURE_IAC.IAC_ADOPTION
+    name: IaC Coverage and Usage
+    description: Measures the extent to which infrastructure provisioning and configuration are managed through code rather
+      than manual processes, including coverage across environments and service types.
+    descriptors:
+      1: Infrastructure is provisioned and configured manually or with ad-hoc scripts for most environments.
+      2: Some infrastructure components are managed with IaC scripts, but many remain manual or semi-manual.
+      3: Majority of new infrastructure for new services is provisioned via IaC, but legacy environments remain manual.
+      4: All infrastructure provisioning and configuration, including legacy environments, is managed through IaC with version
+        control and peer review.
+      5: IaC is the exclusive method for all infrastructure changes across all environments, including ephemeral and temporary
+        resources, with automated enforcement preventing manual changes.
+    evidence_signals:
+    - mentions Terraform, CloudFormation, Pulumi usage
+    - describes manual vs code-based provisioning
+    - references legacy environments not yet in IaC
+    - talks about version control and PRs for IaC
+    - mentions automated drift prevention or enforcement
+  - code: INFRASTRUCTURE_IAC.MODULE_REUSE_QUALITY
+    name: Shared Module and Template Quality
+    description: Evaluates the design, reuse, and maintenance of shared infrastructure modules or templates to reduce duplication
+      and enforce standards.
+    descriptors:
+      1: No shared modules or templates; teams copy-paste scripts or write unique IaC per project.
+      2: Some shared modules exist but are inconsistently used and lack versioning or documentation.
+      3: Shared modules are versioned and documented, used by multiple teams for new services, but with inconsistent quality
+        and limited automated testing.
+      4: Shared modules are rigorously versioned, documented, have automated tests, and are the default for new infrastructure
+        across teams.
+      5: Shared modules are treated as internal platforms with clear ownership, backward compatibility guarantees, automated
+        security and compliance checks, and continuous integration pipelines validating changes.
+    evidence_signals:
+    - mentions shared Terraform modules or CloudFormation nested stacks
+    - discusses module versioning and documentation
+    - references automated tests for modules
+    - talks about module ownership and lifecycle
+    - mentions CI pipelines for module validation
+  - code: INFRASTRUCTURE_IAC.DRIFT_MANAGEMENT
+    name: Infrastructure Drift Detection and Remediation
+    description: Assesses how the organization detects, reports, and resolves configuration drift between declared IaC state
+      and actual deployed infrastructure.
+    descriptors:
+      1: No drift detection; manual or reactive fixes when issues arise.
+      2: Drift detection tools are run occasionally, but remediation is manual and inconsistent.
+      3: Automated drift detection runs regularly for critical environments, with manual remediation processes.
+      4: Automated drift detection and alerting integrated into CI/CD pipelines trigger automated or semi-automated remediation
+        workflows.
+      5: Drift is automatically prevented or remediated in real-time with enforcement agents or policy engines blocking out-of-band
+        changes before they occur.
+    evidence_signals:
+    - mentions drift detection tools like Terraform plan, AWS Config, or Driftctl
+    - describes manual vs automated remediation
+    - talks about CI/CD integration for drift detection
+    - mentions policy enforcement tools like OPA, Sentinel
+    - discusses real-time drift prevention
+  - code: INFRASTRUCTURE_IAC.ACCOUNT_HYGIENE
+    name: Cloud Account and Environment Hygiene
+    description: Measures practices around cloud account structure, permissions, secrets management, and environment isolation
+      to reduce risk and improve manageability.
+    descriptors:
+      1: Single or few cloud accounts with broad permissions and no environment isolation.
+      2: Multiple accounts or projects exist but with inconsistent permission boundaries and secrets management.
+      3: Accounts and environments are separated by purpose (prod, staging, dev) with role-based access controls and basic
+        secrets management.
+      4: Account structure follows least privilege principles with automated permission audits, secrets rotation, and environment
+        isolation enforced by policy.
+      5: Account and environment hygiene is continuously monitored with automated remediation, just-in-time access, and secrets
+        are centrally managed with hardware-backed security modules.
+    evidence_signals:
+    - mentions number and purpose of cloud accounts
+    - discusses IAM roles and permission reviews
+    - talks about secrets management tools like Vault or AWS Secrets Manager
+    - references environment isolation practices
+    - mentions automated audits or just-in-time access
+  - code: INFRASTRUCTURE_IAC.CHANGE_LIFECYCLE
+    name: Infrastructure Change Lifecycle and Governance
+    description: Evaluates how infrastructure changes are proposed, reviewed, tested, and deployed, including rollback and
+      audit capabilities.
+    descriptors:
+      1: Infrastructure changes are made directly in production or with informal processes and no peer review.
+      2: Changes are made via pull requests or tickets but lack automated testing or rollback plans.
+      3: Infrastructure changes require peer-reviewed pull requests, automated plan validation, and manual rollback procedures.
+      4: Infrastructure changes are gated by automated plan validation, integration tests, and have automated rollback or
+        recovery mechanisms.
+      5: Infrastructure change pipelines include automated impact analysis, canary deployments, and fully automated rollback
+        triggered by monitoring or alerting.
+    evidence_signals:
+    - describes PR or ticket process for infra changes
+    - mentions automated plan validation or testing
+    - talks about rollback procedures
+    - references canary deployments or impact analysis
+    - discusses audit logs and change traceability
+- code: DELIVERY_AUTOMATION
+  name: Delivery Automation
+  description: CI/CD pipelines, deployment frequency, change management automation, release controls, and rollback capability.
+  criteria:
+  - code: DELIVERY_AUTOMATION.PIPELINE_MATURITY
+    name: Pipeline Maturity and Coverage
+    description: Measures the extent and sophistication of automated CI/CD pipelines across services and environments.
+    descriptors:
+      1: No automated pipelines; builds and deployments are manual or scripted ad hoc.
+      2: Automated build pipelines exist for some new services but deployments remain manual or semi-automated.
+      3: Automated build and deployment pipelines cover most new services with manual steps for legacy systems.
+      4: Automated pipelines cover the full estate including legacy, with environment-specific deployment steps codified.
+      5: Pipelines include automated environment provisioning, canary or blue-green deployments, and fully automated rollback
+        for all services.
+    evidence_signals:
+    - Jenkins, GitLab CI, or CircleCI usage
+    - Manual deployment tickets or scripts
+    - Canary or blue-green deployment mentions
+    - Rollback automation tools
+    - Pipeline-as-code practices
+  - code: DELIVERY_AUTOMATION.CHANGE_CONTROL
+    name: Change Management Automation
+    description: Assesses how change approvals, validations, and compliance checks are integrated into delivery automation.
+    descriptors:
+      1: Change approvals and validations are manual and disconnected from delivery processes.
+      2: Some automated validations exist but approvals are manual and often bypassed.
+      3: Automated gating with static code analysis and security scans integrated into pipelines for new services.
+      4: Change approvals and compliance checks are automated and enforced across all services including legacy.
+      5: Automated change management integrates risk-based gating, audit trails, and policy enforcement with no manual overrides.
+    evidence_signals:
+    - Manual change approval processes
+    - Static code analysis tools in pipelines
+    - Security scanning integration
+    - Audit logs of change approvals
+    - Policy-as-code enforcement
+  - code: DELIVERY_AUTOMATION.DEPLOYMENT_FREQUENCY
+    name: Deployment Frequency and Lead Time
+    description: Evaluates how often and how quickly changes are deployed to production through automated pipelines.
+    descriptors:
+      1: Deployments occur infrequently and require manual coordination, often weekly or less.
+      2: Deployments happen multiple times per month but require manual intervention or approvals.
+      3: Deployments occur at least weekly with automated pipelines for new services; legacy slower.
+      4: Deployments occur daily or multiple times per day across most services with automated rollback.
+      5: Deployments happen multiple times per day across the full estate with measurable lead time from commit to production
+        under 1 hour.
+    evidence_signals:
+    - Deployment frequency metrics
+    - Lead time from commit to deploy
+    - Manual deployment steps
+    - Rollback procedures
+    - Deployment dashboards
+  - code: DELIVERY_AUTOMATION.ROLLBACK_CAPABILITY
+    name: Rollback and Recovery Automation
+    description: Measures the ability to automatically detect failures and revert deployments without manual intervention.
+    descriptors:
+      1: Rollback is manual, often requiring incident response and manual code reversion.
+      2: Rollback scripts exist but require manual triggering and coordination.
+      3: Automated rollback triggers exist for new services but legacy rollbacks remain manual.
+      4: Automated rollback and recovery processes are in place for all services with monitoring integration.
+      5: Rollback is fully automated with automatic failure detection, self-healing, and post-mortem triggers.
+    evidence_signals:
+    - Rollback scripts
+    - Automated failure detection tools
+    - Monitoring integration with rollback
+    - Incident response procedures
+    - Self-healing deployment mentions
+- code: PLATFORM_SELF_SERVICE
+  name: Platform & Self-Service
+  description: Internal developer platform maturity, golden paths, developer portal, service templates, and the extent to
+    which developers can self-serve infrastructure and tooling.
+  criteria:
+  - code: PLATFORM_SELF_SERVICE.SELF_SERVICE_ACCESS
+    name: Self-Service Access
+    description: Measures how developers obtain and use platform capabilities without manual intervention from platform or
+      operations teams.
+    descriptors:
+      1: Developers request platform resources and tooling through tickets or direct team contact with manual provisioning.
+      2: Developers use scripts or CLI tools maintained by platform teams to provision resources with some manual steps.
+      3: Developers provision infrastructure and services via a developer portal or API with role-based access controls but
+        limited automation.
+      4: Developers fully provision and configure infrastructure and services through a self-service portal with automated
+        policy enforcement and audit trails.
+      5: Developers extend and customize platform capabilities via self-service APIs and templates without platform team involvement,
+        with real-time feedback and usage analytics.
+    evidence_signals:
+    - ticketing system for resource requests
+    - developer portal usage
+    - CLI or script-based provisioning
+    - role-based access controls
+    - audit logs
+    - self-service API documentation
+    - usage analytics
+  - code: PLATFORM_SELF_SERVICE.GOLDEN_PATHS
+    name: Golden Paths and Templates
+    description: Assesses the availability and adoption of curated, opinionated workflows and templates that guide developers
+      to build and deploy services consistently.
+    descriptors:
+      1: No standardized workflows or templates; developers build and deploy services ad hoc with no guidance.
+      2: Some shared scripts or documentation exist but are inconsistently used and not enforced.
+      3: Platform provides documented service templates and CI/CD pipelines that most new projects use voluntarily.
+      4: Golden paths are enforced via platform tooling and templates, including guardrails that prevent deviation for new
+        services.
+      5: Golden paths evolve through developer feedback loops and are extensible by teams, with telemetry showing near-universal
+        adoption for new services.
+    evidence_signals:
+    - service templates
+    - CI/CD pipeline definitions
+    - developer onboarding docs
+    - guardrails in platform tooling
+    - developer feedback mechanisms
+    - telemetry on template usage
+  - code: PLATFORM_SELF_SERVICE.PLATFORM_INTEGRATION
+    name: Platform Integration and Extensibility
+    description: Evaluates how well the platform integrates with existing developer tools and supports extensibility for diverse
+      workloads.
+    descriptors:
+      1: Platform services are siloed and require manual integration with developer tools and workflows.
+      2: Basic integrations exist with common tools like Git and issue trackers but require manual configuration.
+      3: Platform integrates with major developer tools (e.g., GitHub, Jira, Slack) with automated workflows for common tasks.
+      4: Platform exposes APIs and webhooks enabling teams to extend or customize workflows and integrate with internal tools.
+      5: Platform supports plugin or extension frameworks allowing teams to build and share custom integrations that operate
+        at scale.
+    evidence_signals:
+    - tool integrations (GitHub, Jira, Slack)
+    - manual vs automated workflows
+    - platform APIs and webhooks
+    - custom extensions or plugins
+    - internal tool integration
+  - code: PLATFORM_SELF_SERVICE.OBSERVABILITY_SELF_SERVICE
+    name: Observability and Feedback
+    description: Measures the availability of self-service monitoring, logging, and feedback mechanisms for developers using
+      the platform.
+    descriptors:
+      1: Developers rely on platform or SRE teams to provide monitoring and logs on request.
+      2: Developers access basic dashboards or logs but need platform team help for deeper analysis.
+      3: Developers use self-service dashboards and alerting configured via the platform for their services.
+      4: Developers customize observability tooling and receive automated feedback on service health and performance.
+      5: Platform provides proactive, contextual insights and anomaly detection accessible directly by developers with actionable
+        recommendations.
+    evidence_signals:
+    - monitoring dashboards
+    - log access
+    - alert configuration
+    - custom observability tooling
+    - anomaly detection
+    - automated feedback
+- code: SECURITY_COMPLIANCE
+  name: Security & Compliance
+  description: Security scanning in pipelines, secrets management, IAM, policy-as-code, audit and regulatory posture, and
+    how security integrates with engineering workflows.
+  criteria:
+  - code: SECURITY_COMPLIANCE.SECURITY_SCANNING
+    name: Security Scanning in Pipelines
+    description: Measures how security scanning tools are integrated into CI/CD pipelines and how findings are handled.
+    descriptors:
+      1: No automated security scanning integrated into build or deployment pipelines.
+      2: Manual or ad-hoc security scans run outside pipelines with inconsistent follow-up on findings.
+      3: Automated static analysis and dependency vulnerability scans run in pipelines for new services with manual triage
+        of results.
+      4: Automated security scans run in pipelines across most services with triage workflows that block merges on high-severity
+        findings.
+      5: Security scanning results are integrated into developer workflows with automated remediation suggestions and metrics
+        tracked for scan coverage and fix rates across the full estate.
+    evidence_signals:
+    - CI/CD pipeline config mentioning security tools
+    - references to SAST, DAST, dependency scanning
+    - process for triaging scan results
+    - metrics on vulnerability fix times
+    - integration with developer IDEs or ticketing
+  - code: SECURITY_COMPLIANCE.SECRETS_MANAGEMENT
+    name: Secrets Management
+    description: Assesses how secrets are stored, accessed, rotated, and audited within engineering workflows.
+    descriptors:
+      1: Secrets are stored in plaintext in code repositories or shared documents.
+      2: Secrets are stored in encrypted vaults but accessed manually without automation or rotation policies.
+      3: Secrets are stored in centralized vaults with automated injection into runtime environments for new services.
+      4: Secrets management is integrated with CI/CD pipelines and access is controlled via short-lived credentials and automated
+        rotation for most services.
+      5: Secrets usage is audited continuously with anomaly detection and automatic revocation of suspicious access across
+        the full estate.
+    evidence_signals:
+    - use of HashiCorp Vault, AWS Secrets Manager, or similar
+    - manual secret injection processes
+    - rotation policies
+    - audit logs for secret access
+    - automation in CI/CD for secrets
+  - code: SECURITY_COMPLIANCE.IAM_POLICY_AS_CODE
+    name: IAM and Policy-as-Code
+    description: Evaluates how identity and access management policies are defined, reviewed, and enforced using code and
+      automation.
+    descriptors:
+      1: IAM policies are defined manually in cloud consoles or config files without version control.
+      2: IAM policies are stored in version control but applied manually with limited review processes.
+      3: IAM policies are defined as code with automated validation and deployed via pipelines for new services.
+      4: Policy-as-code is enforced with automated drift detection and approval gates across most services.
+      5: IAM and security policies are continuously tested in staging environments and enforced with automated remediation
+        and audit trails across the full estate.
+    evidence_signals:
+    - policy-as-code repositories
+    - use of tools like Open Policy Agent, Terraform IAM modules
+    - automated policy validation
+    - drift detection tooling
+    - audit logs of policy changes
+  - code: SECURITY_COMPLIANCE.AUDIT_AND_COMPLIANCE
+    name: Audit and Regulatory Compliance
+    description: Measures how audit logs, compliance requirements, and regulatory controls are integrated and monitored within
+      engineering processes.
+    descriptors:
+      1: Audit logs are incomplete or stored without retention policies and not reviewed.
+      2: Audit logs exist but are reviewed manually and compliance requirements are tracked separately.
+      3: Audit logs are centralized and monitored with alerting for key compliance controls for new services.
+      4: Compliance requirements are codified and monitored with automated reporting and remediation workflows across most
+        services.
+      5: Continuous compliance validation is integrated into pipelines with automated evidence collection and real-time dashboards
+        covering the full estate.
+    evidence_signals:
+    - centralized logging platforms
+    - manual vs automated compliance reports
+    - regulatory control checklists
+    - automated compliance scanning tools
+    - pipeline integration for compliance
+- code: OBSERVABILITY_OPERATIONS
+  name: Observability & Operations
+  description: Monitoring, logging, metrics, alerting hygiene, SLOs, on-call practice, incident response, post-incident learning,
+    and mean time to recovery.
+  criteria:
+  - code: OBSERVABILITY_OPERATIONS.SLO_ALERTING
+    name: SLOs and Alerting Hygiene
+    description: Measures how well the organisation defines, implements, and maintains service level objectives and alerting
+      rules to balance noise and signal in operational monitoring.
+    descriptors:
+      1: No formal SLOs; alerts are ad hoc and often trigger on any error or anomaly without context.
+      2: Some teams define basic SLOs for new services; alerts are mostly error-based with frequent noise.
+      3: SLOs cover most new services with error budget tracking; alerts are tuned to actionable thresholds but legacy services
+        lag.
+      4: SLOs and error budgets are tracked across the full estate; alerting rules are regularly reviewed and pruned to reduce
+        false positives.
+      5: Alerting is dynamically adjusted based on error budget burn rates and business impact; SLOs drive automated remediation
+        and prioritization across teams.
+    evidence_signals:
+    - mentions SLO definitions
+    - error budget tracking tools
+    - alert fatigue discussions
+    - pager noise reduction efforts
+    - alert tuning processes
+    - use of tools like Prometheus Alertmanager
+  - code: OBSERVABILITY_OPERATIONS.INCIDENT_MANAGEMENT
+    name: Incident Response and On-Call
+    description: Assesses the maturity of incident detection, escalation, on-call rotations, and immediate response practices
+      to minimize downtime and impact.
+    descriptors:
+      1: Incidents are detected manually or by user reports; on-call rotations are informal or absent.
+      2: On-call rotations exist for some teams; incidents are escalated based on manual thresholds with inconsistent response
+        times.
+      3: Automated incident detection triggers on-call paging with documented escalation paths; on-call handoffs and rotations
+        are scheduled.
+      4: Incident response runbooks are maintained and rehearsed; on-call teams have defined SLAs for response and recovery
+        times.
+      5: Incident detection integrates automated diagnostics and remediation; on-call rotations include blameless postmortem
+        ownership and continuous improvement.
+    evidence_signals:
+    - on-call schedules
+    - incident escalation policies
+    - runbook usage
+    - postmortem reports
+    - pager duty tools
+    - incident detection automation
+  - code: OBSERVABILITY_OPERATIONS.POSTINCIDENT_LEARNING
+    name: Post-Incident Learning
+    description: Evaluates how consistently and effectively the organisation conducts blameless postmortems and integrates
+      learnings to prevent recurrence.
+    descriptors:
+      1: Post-incident reviews are rare or informal with no documented outcomes.
+      2: Some incidents trigger postmortems but follow-up actions are inconsistent or undocumented.
+      3: Blameless postmortems are conducted for major incidents with documented action items and assigned owners.
+      4: Postmortem findings are tracked in a central system; recurring issues trigger systemic changes and process updates.
+      5: Post-incident learnings feed into proactive risk identification and platform improvements, with metrics tracking
+        remediation effectiveness.
+    evidence_signals:
+    - postmortem documents
+    - action item tracking
+    - blameless culture statements
+    - recurring incident analysis
+    - risk registers
+    - continuous improvement initiatives
+  - code: OBSERVABILITY_OPERATIONS.METRICS_LOGGING
+    name: Metrics and Logging Practices
+    description: Measures the consistency, quality, and accessibility of metrics and logs for operational insight and troubleshooting
+      across services.
+    descriptors:
+      1: Logging and metrics are inconsistent, unstructured, or missing for many services.
+      2: Basic metrics and logs exist for new services but lack standardization or retention policies.
+      3: Structured logs and key metrics are collected for most services with centralized storage and query tools.
+      4: Metrics and logs include business and technical indicators; dashboards and alerts are built on them for operational
+        use.
+      5: Metrics and logs are instrumented to support automated anomaly detection and root cause analysis integrated into
+        workflows.
+    evidence_signals:
+    - centralized logging tools
+    - metrics dashboards
+    - log structure standards
+    - retention policies
+    - anomaly detection tools
+    - instrumentation libraries
+- code: PEOPLE_ADOPTION
+  name: People & Adoption
+  description: Team structures, skills and training, hiring profile, ways of working, cultural posture toward change, and
+    how the platform is adopted by product teams.
+  criteria:
+  - code: PEOPLE_ADOPTION.TEAM_STRUCTURES
+    name: Team Structures and Boundaries
+    description: Measures how team responsibilities and interactions are organized to support platform adoption and delivery
+      flow.
+    descriptors:
+      1: Teams are organized by function with siloed responsibilities and minimal cross-team coordination.
+      2: Some cross-functional teams exist but handoffs between platform and product teams remain frequent and manual.
+      3: Most product teams have embedded platform engineers or liaisons to reduce dependencies and improve collaboration.
+      4: Team boundaries are explicitly designed following Team Topologies principles with clear platform, enabling, and stream-aligned
+        teams.
+      5: Team structures evolve dynamically based on metrics and feedback, with platform teams proactively reshaping to optimize
+        flow and adoption across the full estate.
+    evidence_signals:
+    - mentions of functional silos
+    - presence of embedded platform engineers
+    - references to Team Topologies
+    - examples of cross-team collaboration
+    - team reorganization based on metrics
+  - code: PEOPLE_ADOPTION.SKILLS_TRAINING
+    name: Skills Development and Training
+    description: Assesses how the organization builds and maintains platform-related skills and knowledge across teams.
+    descriptors:
+      1: No formal training; teams learn platform features ad hoc or from documentation alone.
+      2: Occasional workshops or brown-bags introduce platform capabilities but attendance is voluntary and inconsistent.
+      3: Regular, scheduled training sessions exist with tracked attendance and some role-specific curricula.
+      4: Training is integrated into onboarding and career development plans, with assessments to validate platform proficiency.
+      5: Continuous learning culture with platform skills embedded in performance reviews and tailored learning paths updated
+        from usage data.
+    evidence_signals:
+    - mentions of training sessions
+    - onboarding materials
+    - skill assessments
+    - learning paths
+    - performance review criteria
+  - code: PEOPLE_ADOPTION.CULTURAL_POSTURE
+    name: Cultural Posture Toward Change
+    description: Evaluates the organization's attitude and responsiveness to adopting platform changes and new ways of working.
+    descriptors:
+      1: Resistance to platform changes is common; teams prefer legacy tools and processes.
+      2: Some teams experiment with platform features but revert to old methods under pressure.
+      3: Teams generally adopt platform changes after pilot phases and provide feedback for improvements.
+      4: Platform changes are embraced proactively with teams volunteering for early adoption and sharing learnings.
+      5: Culture incentivizes continuous improvement and platform innovation, with metrics tracking adoption velocity and
+        impact.
+    evidence_signals:
+    - statements about resistance or pushback
+    - pilot projects
+    - early adopter programs
+    - feedback loops
+    - adoption metrics
+  - code: PEOPLE_ADOPTION.PLATFORM_ADOPTION
+    name: Platform Adoption by Product Teams
+    description: Measures how product teams integrate and rely on the platform for their delivery and operations.
+    descriptors:
+      1: Product teams build and operate most services independently with minimal platform usage.
+      2: Platform is used for basic infrastructure but product teams manage deployments and monitoring themselves.
+      3: Most new services use platform CI/CD pipelines and standard monitoring but legacy services lag behind.
+      4: Platform capabilities are the default for new and existing services, with automated onboarding and self-service.
+      5: Platform adoption is universal and continuously measured, with product teams contributing back improvements and extensions.
+    evidence_signals:
+    - mentions of platform usage in deployments
+    - self-service portals
+    - CI/CD pipeline adoption
+    - legacy vs new service platform usage
+    - contributions to platform
+- code: DATA_INTELLIGENT_AUTOMATION
+  name: Data & Intelligent Automation
+  description: DORA and platform telemetry, engineering dashboards, AI/copilot/agent adoption, automation analytics, and data-driven
+    engineering decisions.
+  criteria:
+  - code: DATA_INTELLIGENT_AUTOMATION.TELEMETRY_MATURITY
+    name: Telemetry and Observability
+    description: Measures how well telemetry data is collected, integrated, and used to inform engineering decisions and platform
+      health.
+    descriptors:
+      1: Telemetry is sporadic and limited to basic system metrics collected manually or via ad-hoc scripts.
+      2: Standardized telemetry tools (e.g., Prometheus, Datadog) are deployed for new services but not consistently across
+        legacy systems.
+      3: Telemetry data is centralized and correlated across services and infrastructure, enabling root cause analysis within
+        hours.
+      4: Telemetry is integrated into automated alerting and runbook-triggered remediation workflows, reducing incident response
+        times.
+      5: Telemetry data drives continuous improvement via automated anomaly detection and predictive analytics influencing
+        platform and process changes.
+    evidence_signals:
+    - mentions Prometheus, Datadog, or similar tools
+    - describes centralized logging or metrics platforms
+    - references automated alerting or runbook automation
+    - discusses anomaly detection or predictive analytics
+    - mentions telemetry-driven postmortems or retrospectives
+  - code: DATA_INTELLIGENT_AUTOMATION.ENGINEERING_DASHBOARDS
+    name: Engineering Dashboards and Metrics
+    description: Assesses the availability and use of engineering dashboards that provide actionable insights into delivery,
+      reliability, and operational performance.
+    descriptors:
+      1: No dedicated engineering dashboards; teams rely on manual reports or informal status updates.
+      2: Basic dashboards exist for individual teams showing deployment frequency or uptime but lack cross-team visibility.
+      3: Organization-wide dashboards aggregate key metrics (e.g., deployment frequency, lead time, error rates) updated daily.
+      4: Dashboards include drill-down capabilities and are used in regular engineering reviews to guide prioritization and
+        improvements.
+      5: Dashboards integrate business outcomes and customer impact metrics, influencing strategic engineering decisions and
+        investment.
+    evidence_signals:
+    - mentions deployment frequency or lead time metrics
+    - describes dashboards used in team or org-wide reviews
+    - references drill-down or root cause analysis features
+    - discusses linking engineering metrics to business KPIs
+    - mentions tools like Grafana, Tableau, or custom portals
+  - code: DATA_INTELLIGENT_AUTOMATION.AI_AUTOMATION_ADOPTION
+    name: AI and Intelligent Automation Adoption
+    description: Evaluates how AI, copilot tools, and intelligent agents are integrated into engineering workflows to improve
+      productivity and quality.
+    descriptors:
+      1: No use of AI or copilot tools; automation is manual or script-based without AI assistance.
+      2: Individual engineers experiment with AI coding assistants (e.g., GitHub Copilot) but usage is inconsistent and unsupported.
+      3: AI tools are officially supported and integrated into code review, testing, or documentation workflows for new projects.
+      4: AI-driven automation agents are embedded in CI/CD pipelines and incident management to reduce manual toil.
+      5: AI and intelligent agents proactively identify code quality issues, suggest fixes, and automate complex platform
+        operations across the full estate.
+    evidence_signals:
+    - mentions GitHub Copilot, ChatGPT, or similar tools
+    - describes AI integration in code reviews or testing
+    - references AI-driven incident response or automation agents
+    - discusses organizational policies supporting AI tool use
+    - mentions proactive AI suggestions or automated remediation
+  - code: DATA_INTELLIGENT_AUTOMATION.AUTOMATION_ANALYTICS
+    name: Automation Effectiveness Analytics
+    description: Measures how organizations collect and analyze data on automation usage and impact to optimize engineering
+      workflows and platform operations.
+    descriptors:
+      1: No tracking or analysis of automation usage or impact; automation is ad-hoc and unmeasured.
+      2: Basic metrics on automation run success or failure rates are collected for some pipelines or scripts.
+      3: Automation analytics dashboards track usage, failure patterns, and time saved across multiple teams.
+      4: Insights from automation analytics drive targeted improvements and prioritization of automation investments.
+      5: Automation analytics are integrated with business and engineering metrics to continuously optimize workflows and
+        platform reliability.
+    evidence_signals:
+    - mentions metrics on automation success/failure
+    - describes dashboards tracking automation usage
+    - discusses using analytics to improve automation
+    - references linking automation impact to business outcomes
+    - mentions tools like Jenkins, CircleCI analytics, or custom telemetry
+  - code: DATA_INTELLIGENT_AUTOMATION.DATA_DRIVEN_DECISIONS
+    name: Data-Driven Engineering Decisions
+    description: Assesses the extent to which engineering decisions are based on quantitative data from telemetry, dashboards,
+      and analytics rather than intuition or anecdote.
+    descriptors:
+      1: Engineering decisions are primarily based on individual experience or anecdotal evidence without data support.
+      2: Some decisions reference metrics or dashboards but lack consistency or rigor in data use.
+      3: Data from telemetry and dashboards regularly informs prioritization and technical trade-offs in new projects.
+      4: Data-driven decision-making is embedded in engineering culture, with documented metrics influencing sprint goals
+        and architecture choices.
+      5: Engineering decisions are continuously validated and adjusted based on real-time data feedback loops and predictive
+        analytics across all services.
+    evidence_signals:
+    - mentions decisions based on telemetry or metrics
+    - describes data-informed prioritization or trade-offs
+    - references documented metrics influencing planning
+    - discusses continuous validation with real-time data
+    - mentions predictive analytics guiding engineering choices

@@ -1,0 +1,37 @@
+# Vite
+dist/
+.DS_Store
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Testing
+coverage/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+Lib/
+Scripts/
+pyvenv.cfg
+*.exe
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+*.log

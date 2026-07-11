@@ -1,0 +1,696 @@
+version: ai-infra-maturity-v1-US
+title: AI Infrastructure Maturity Assessment Rubric
+source: CF_AI_Infrastructure_Maturity_Model_Tool_V0.4_US.xlsx
+scale:
+  min_level: 0
+  max_level: 5
+  tier_names:
+    0: No AI Readiness
+    1: Experimental, Isolated AI
+    2: Emerging AI Capability
+    3: Structured AI Platform
+    4: Optimized AI Factory
+    5: Autonomous AI Infrastructure
+assessment_context: |-
+  This rubric supports a guided diagnostic conversation, not a scoring exercise alone. It is used during stakeholder interviews and workshops to assess current-state maturity, define a 1-3 year target state, identify structural gaps, and surface transformation priorities and dependencies across four transformation areas. Insights are non-attributable and anonymised. Evidence signals are cumulative: higher levels assume the artifacts of lower levels plus the additional artifacts listed for that level.
+scoring_guidance: |-
+  For each criterion, select the single level (0-5) whose descriptor best matches the observed current state, grounded in the evidence_signals actually surfaced in the conversation. Record supporting observations and quotes. A transformation-area level is the average of its criteria levels; map that average to a tier using the standard bands (>=N and <N+1 => Level N).
+domains:
+- code: INTENT_GOVERNANCE
+  name: Intent & Governance
+  description: |-
+    Aligns AI to business strategy and measurable value; establishes trust, control, and compliance; and treats data readiness as the foundation of intelligence.
+  area_maturity_descriptors:
+    0: |-
+      No AI strategy or governance exists; initiatives are absent or disconnected from business priorities, and data readiness and oversight are lacking
+    1: |-
+      AI experiments emerge in silos, driven by local teams without alignment to business value, governance frameworks, or enterprise data strategy
+    2: |-
+      Initial AI strategy and governance concepts are defined, but inconsistently applied; data readiness improves, though fragmentation persists.
+    3: |-
+      Enterprise-wide AI strategy, governance, and data foundations are formalised, enabling consistent prioritization, compliance, and controlled deployment
+    4: |-
+      Governance, risk, and data frameworks are fully integrated, enabling scalable, compliant AI delivery aligned to measurable business outcomes
+    5: |-
+      Dynamic, policy-driven governance adapts in real time; AI strategy, risk, and data controls are continuously optimized across the enterprise
+  criteria:
+  - code: INTENT_GOVERNANCE.STRATEGIC_INTENT_AND_WORKLOAD_PORTFOLIO
+    name: Strategic Intent and Workload Portfolio
+    description: |-
+      Defines where AI creates value, prioritizes use cases, and aligns workloads to business and infrastructure strategy
+    descriptors:
+      0:
+        headline: No AI strategy; no defined use cases or priorities
+        detail: No linkage to business goals; AI efforts absent or invisible
+      1:
+        headline: Isolated use cases emerge without enterprise alignment
+        detail: Teams experiment independently; no prioritization or governance
+      2:
+        headline: Initial prioritization exists but lacks consistency
+        detail: Some coordination exists, but value tracking and alignment are weak
+      3:
+        headline: Formal AI portfolio aligned to business objectives
+        detail: Use cases mapped to outcomes with governance and ownership defined
+      4:
+        headline: Portfolio optimized by value, risk, and performance
+        detail: Investment decisions driven by measurable impact and trade-offs
+      5:
+        headline: Portfolio dynamically adapts based on real-time outcomes
+        detail: Continuous reprioritization based on performance and business signals
+    evidence_signals:
+    - AI strategy documents
+    - Use-case inventory/portfolio register
+    - Investment prioritization criteria
+    - Value tracking scorecards
+    - Business case artifacts
+    - Portfolio review minutes
+    - Roadmaps tied to AI initiatives
+    - Portfolio optimization analytics
+    - Dynamic reprioritization evidence
+    - Automated opportunity scoring outputs
+    evidence_by_level:
+      0:
+      - AI strategy documents
+      - Use-case inventory/portfolio register
+      - Investment prioritization criteria
+      - Value tracking scorecards
+      - Business case artifacts
+      - Portfolio review minutes
+      - Roadmaps tied to AI initiatives
+      4:
+      - Portfolio optimization analytics
+      - Dynamic reprioritization evidence
+      - Automated opportunity scoring outputs
+  - code: INTENT_GOVERNANCE.GOVERNANCE_RISK_AND_COMPLIANCE
+    name: Governance, Risk, and Compliance
+    description: Establishes policies, controls, and oversight to ensure AI is compliant, secure, and
+      trustworthy
+    descriptors:
+      0:
+        headline: No AI governance; risks unmanaged and undefined
+        detail: No policies, controls, or accountability for AI-related risks
+      1:
+        headline: Basic policies exist but are inconsistently applied
+        detail: Governance exists on paper but lacks enforcement and coverage
+      2:
+        headline: Partial governance with gaps in enforcement
+        detail: Some controls implemented, but risk exposure remains significant
+      3:
+        headline: Standardized governance across AI lifecycle
+        detail: Policies consistently applied across development and operations
+      4:
+        headline: Automated compliance and integrated risk controls
+        detail: Controls embedded into platforms with continuous validation
+      5:
+        headline: Real-time, policy-driven governance across systems
+        detail: Governance dynamically enforced across models, data, and infrastructure
+    evidence_signals:
+    - AI policies
+    - Risk control matrices
+    - Compliance mappings (NIST, EU AI Act, DORA, etc.)
+    - RACI models
+    - Model approval workflows
+    - Audit reports
+    - Exception registers
+    - Continuous control monitoring outputs
+    - Policy-engine logs
+    - Automated control enforcement evidence
+    evidence_by_level:
+      0:
+      - AI policies
+      - Risk control matrices
+      - Compliance mappings (NIST, EU AI Act, DORA, etc.)
+      - RACI models
+      - Model approval workflows
+      - Audit reports
+      - Exception registers
+      4:
+      - Continuous control monitoring outputs
+      - Policy-engine logs
+      - Automated control enforcement evidence
+  - code: INTENT_GOVERNANCE.DATA_AND_KNOWLEDGE_READINESS_FOR_AI
+    name: Data and Knowledge Readiness for AI
+    description: Ensures data is accessible, governed, and structured to support training and inference
+      at scale
+    descriptors:
+      0:
+        headline: Data fragmented, inaccessible, and not AI-ready
+        detail: No pipelines, poor quality, and limited accessibility
+      1:
+        headline: Limited preparation; siloed and inconsistent datasets
+        detail: Data exists but lacks structure, integration, and governance
+      2:
+        headline: Initial pipelines exist but lack governance
+        detail: Data flows are partially enabled but lack quality and lineage
+      3:
+        headline: Governed data platform supports AI workloads
+        detail: Data is accessible, curated, and aligned to AI use cases
+      4:
+        headline: Optimized pipelines with lineage and quality controls
+        detail: Data quality, traceability, and automation are enforced
+      5:
+        headline: Intelligent data layer dynamically manages access
+        detail: Data access and movement optimized based on workload needs
+    evidence_signals:
+    - Data inventories
+    - Data lineage maps
+    - Metadata catalogs
+    - Data quality scorecards
+    - Knowledge architecture diagrams
+    - Data access policies
+    - RAG/vector governance controls
+    - Knowledge reuse metrics
+    - Data-fabric orchestration evidence
+    - Autonomous data-placement decisions
+    evidence_by_level:
+      0:
+      - Data inventories
+      - Data lineage maps
+      - Metadata catalogs
+      - Data quality scorecards
+      - Knowledge architecture diagrams
+      - Data access policies
+      - RAG/vector governance controls
+      4:
+      - Knowledge reuse metrics
+      - Data-fabric orchestration evidence
+      - Autonomous data-placement decisions
+- code: PLATFORM_INFRASTRUCTURE
+  name: Platform & Infrastructure
+  description: |-
+    Scalable, hybrid AI infrastructure spanning accelerated compute, networking, storage, and sustainable facilities across on-prem, cloud, and edge.
+  area_maturity_descriptors:
+    0: |-
+      Infrastructure is traditional and not AI-ready, lacking accelerated compute, data pipelines, or connectivity required for AI workloads
+    1: |-
+      AI workloads rely on public cloud or isolated environments; no standardized infrastructure or hybrid architecture exists
+    2: |-
+      Initial AI infrastructure investments (e.g., GPUs, data pipelines) are introduced, but lack scalability, integration, and portability
+    3: |-
+      A hybrid AI platform is established across on-prem, cloud, and edge, with standardized architectures for compute, storage, and networking
+    4: |-
+      Infrastructure operates as an integrated AI Factory, optimized for performance, utilization, and cost across distributed environments
+    5: |-
+      Infrastructure dynamically allocates resources across environments, optimizing performance, cost, and energy in real time
+  criteria:
+  - code: PLATFORM_INFRASTRUCTURE.FACILITIES_AND_SUSTAINABILITY_READINESS
+    name: Facilities and Sustainability Readiness
+    description: Physical infrastructure (power, cooling, space) enabling high-density, sustainable AI
+      workloads
+    descriptors:
+      0:
+        headline: Facilities not designed for AI workloads
+        detail: Power, cooling, and space constraints limit AI deployment
+      1:
+        headline: Limited capacity; no AI-specific optimization
+        detail: Infrastructure supports IT but not high-density AI workloads
+      2:
+        headline: Initial upgrades support basic AI deployments
+        detail: Incremental improvements enable early AI use cases
+      3:
+        headline: Facilities support scalable AI infrastructure
+        detail: Designed for growth in AI compute and storage demands
+      4:
+        headline: Energy and cooling optimized for efficiency
+        detail: Sustainability and efficiency integrated into operations
+      5:
+        headline: Self-optimizing, sustainable infrastructure
+        detail: Infrastructure dynamically adjusts to workload demands
+    evidence_signals:
+    - Power/cooling capacity reports
+    - Rack density metrics
+    - Facility readiness assessments
+    - DCIM outputs
+    - Sustainability/GreenOps metrics
+    - Capacity plans
+    - Power efficiency (PUE) trends
+    - Dynamic energy optimization outputs
+    evidence_by_level:
+      0:
+      - Power/cooling capacity reports
+      - Rack density metrics
+      - Facility readiness assessments
+      - DCIM outputs
+      - Sustainability/GreenOps metrics
+      - Capacity plans
+      4:
+      - Power efficiency (PUE) trends
+      - Dynamic energy optimization outputs
+  - code: PLATFORM_INFRASTRUCTURE.NETWORK_AND_INTERCONNECT
+    name: Network and Interconnect
+    description: High-performance connectivity enabling distributed AI across on-prem, cloud, and edge
+    descriptors:
+      0:
+        headline: Network not designed for AI data movement
+        detail: High latency and limited bandwidth constrain workloads
+      1:
+        headline: Basic connectivity with latency bottlenecks
+        detail: The network supports workloads, but not at the required performance
+      2:
+        headline: Improved networking but limited scalability
+        detail: Some optimization exists, but lacks end-to-end performance
+      3:
+        headline: High-speed interconnect supports AI workloads
+        detail: Network enables distributed and scalable AI execution
+      4:
+        headline: Network optimized for latency and throughput
+        detail: Performance tuned for data-intensive AI workloads
+      5:
+        headline: Intelligent network dynamically routes workloads
+        detail: Traffic optimized in real time based on workload demand
+    evidence_signals:
+    - Network topology diagrams
+    - Fabric designs
+    - Latency metrics
+    - Throughput reports
+    - Capacity utilization reports
+    - Segmentation controls
+    - Connectivity inventories
+    - Acceptable Evidence
+    - Dynamic routing optimization evidence
+    - Workload-placement telemetry
+    evidence_by_level:
+      0:
+      - Network topology diagrams
+      - Fabric designs
+      - Latency metrics
+      - Throughput reports
+      - Capacity utilization reports
+      - Segmentation controls
+      - Connectivity inventories
+      1:
+      - Acceptable Evidence
+      4:
+      - Dynamic routing optimization evidence
+      - Workload-placement telemetry
+  - code: PLATFORM_INFRASTRUCTURE.COMPUTE_PLATFORM_READINESS
+    name: Compute platform readiness
+    description: Availability and orchestration of compute (GPU/CPU) for training and inference
+    descriptors:
+      0:
+        headline: No AI-capable compute infrastructure
+        detail: No GPUs or orchestration to support AI workloads
+      1:
+        headline: Limited access to cloud or isolated compute
+        detail: Compute is available, but fragmented and inefficient
+      2:
+        headline: Initial GPU clusters deployed, not standardized
+        detail: Early investments lack consistency and portability
+      3:
+        headline: Scalable, standardized compute platform
+        detail: Compute is integrated across environments
+      4:
+        headline: Optimized compute with orchestration and utilization
+        detail: High utilization and workload scheduling achieved
+      5:
+        headline: Autonomous compute allocation across environments
+        detail: Compute dynamically assigned based on workload needs
+    evidence_signals:
+    - GPU/accelerator inventories
+    - Cluster architecture diagrams
+    - Utilization reports
+    - Scheduler/orchestration configs
+    - Capacity allocation policies
+    - Performance benchmarks
+    - Compute utilization optimization reports
+    - Autonomous scheduling decisions
+    - Workload mobility evidence
+    evidence_by_level:
+      0:
+      - GPU/accelerator inventories
+      - Cluster architecture diagrams
+      - Utilization reports
+      - Scheduler/orchestration configs
+      - Capacity allocation policies
+      - Performance benchmarks
+      4:
+      - Compute utilization optimization reports
+      - Autonomous scheduling decisions
+      - Workload mobility evidence
+  - code: PLATFORM_INFRASTRUCTURE.STORAGE_AND_DATA_MOVEMENT
+    name: Storage and Data Movement
+    description: Data storage and pipelines enabling efficient, secure, and scalable data access
+    descriptors:
+      0:
+        headline: Storage not designed for AI scale or performance
+        detail: Limited throughput and no pipeline integration
+      1:
+        headline: Siloed storage with manual data movement
+        detail: Data transfers are slow, manual, and error-prone
+      2:
+        headline: Initial pipelines exist but lack optimization
+        detail: Data movement enabled but inefficient
+      3:
+        headline: Integrated storage supports AI workflows
+        detail: Storage aligned with compute and data pipelines
+      4:
+        headline: Optimized data movement with automation
+        detail: Low-latency, automated pipelines support workloads
+      5:
+        headline: Intelligent data fabric manages data placement
+        detail: Data dynamically positioned based on usage and cost
+    evidence_signals:
+    - Storage architecture diagrams
+    - Pipeline configurations
+    - Data locality policies
+    - Throughput metrics
+    - Replication patterns
+    - Data movement SLAs
+    - Policy-driven data placement evidence
+    - Automated locality optimization outputs
+    evidence_by_level:
+      0:
+      - Storage architecture diagrams
+      - Pipeline configurations
+      - Data locality policies
+      - Throughput metrics
+      - Replication patterns
+      - Data movement SLAs
+      4:
+      - Policy-driven data placement evidence
+      - Automated locality optimization outputs
+- code: ENGINEERING_OPERATIONS
+  name: Engineering & Operations
+  description: |-
+    High-performance, resilient, and sustainable AI operations: the engineering practices, observability, and operating model that run AI as a production capability.
+  area_maturity_descriptors:
+    0: |-
+      No AI engineering or operational capabilities exist; processes are manual and not designed for AI workloads
+    1: |-
+      AI development and operations are ad hoc, with limited tooling, no lifecycle management, and minimal operational oversight
+    2: |-
+      Basic MLOps practices emerge, but remain inconsistent; monitoring, reliability, and lifecycle management are partially defined
+    3: |-
+      Standardized engineering and operational practices enable reliable deployment, monitoring, and lifecycle management of AI workloads
+    4: |-
+      Operations are highly automated and optimized, with advanced observability, performance tuning, and continuous lifecycle management
+    5: |-
+      AI operations are self-optimizing, with automated tuning, predictive scaling, and continuous improvement across models and infrastructure
+  criteria:
+  - code: ENGINEERING_OPERATIONS.INFERENCE_PLATFORM_ENGINEERING_OPERATION
+    name: Inference Platform Engineering & Operations
+    description: Platforms and practices to deploy, serve, and optimize AI models in production
+    descriptors:
+      0:
+        headline: No inference platform; models not operationalized
+        detail: Models remain in experimentation without deployment
+      1:
+        headline: Ad hoc deployment with manual processes
+        detail: Inference exists, but is unreliable and unscalable
+      2:
+        headline: Basic MLOps practices emerge inconsistently
+        detail: Partial automation but fragmented tooling
+      3:
+        headline: Standardized inference platform in place
+        detail: Consistent deployment and lifecycle management
+      4:
+        headline: Optimized inference with scaling and tuning
+        detail: Performance and cost continuously improved
+      5:
+        headline: Self-optimizing inference with autonomous operations
+        detail: Platform dynamically adapts to workload conditions
+    evidence_signals:
+    - MLOps/LLMOps/AgentOps tooling evidence
+    - Deployment pipelines
+    - Inference latency metrics
+    - Throughput reports
+    - Token cost metrics
+    - Platform engineering standards
+    - Dynamic inference optimization outputs
+    - Autonomous tuning actions
+    evidence_by_level:
+      0:
+      - MLOps/LLMOps/AgentOps tooling evidence
+      - Deployment pipelines
+      - Inference latency metrics
+      - Throughput reports
+      - Token cost metrics
+      - Platform engineering standards
+      4:
+      - Dynamic inference optimization outputs
+      - Autonomous tuning actions
+  - code: ENGINEERING_OPERATIONS.RELIABILITY_OBSERVABILITY_LIFECYCLE_MONI
+    name: Reliability, Observability, & Lifecycle Monitoring
+    description: Monitoring and lifecycle management ensuring AI systems are reliable, observable, and
+      performant
+    descriptors:
+      0:
+        headline: No monitoring or lifecycle visibility
+        detail: Failures and performance issues go undetected
+      1:
+        headline: Basic monitoring with limited insights
+        detail: Visibility exists but lacks depth and context
+      2:
+        headline: Partial observability; lifecycle gaps remain
+        detail: Monitoring fragmented across tools and layers
+      3:
+        headline: Integrated monitoring across models and infra
+        detail: End-to-end visibility across AI systems
+      4:
+        headline: Advanced observability with predictive insights
+        detail: Issues anticipated and proactively addressed
+      5:
+        headline: Autonomous monitoring with self-healing systems
+        detail: Systems detect and resolve issues automatically
+    evidence_signals:
+    - Monitoring dashboards
+    - Incident metrics
+    - SLO/SLA reports
+    - Drift monitoring reports
+    - Model performance telemetry
+    - AIOps evidence
+    - Runbooks
+    - Predictive remediation evidence
+    - Self-healing execution logs
+    evidence_by_level:
+      0:
+      - Monitoring dashboards
+      - Incident metrics
+      - SLO/SLA reports
+      - Drift monitoring reports
+      - Model performance telemetry
+      - AIOps evidence
+      - Runbooks
+      4:
+      - Predictive remediation evidence
+      - Self-healing execution logs
+  - code: ENGINEERING_OPERATIONS.PEOPLE_OPERATING_MODEL_SERVICE_MANAGEMEN
+    name: People, Operating Model, & Service Management
+    description: Organizational structure, roles, and service model to operate AI as a production capability
+    descriptors:
+      0:
+        headline: No AI roles or operating model defined
+        detail: No ownership or structure for AI delivery
+      1:
+        headline: Small teams operate AI in isolation
+        detail: Skills exist but lack coordination and scalability
+      2:
+        headline: Initial roles defined but not standardized
+        detail: Responsibilities unclear and inconsistently applied
+      3:
+        headline: Formal operating model with clear ownership
+        detail: Defined roles, processes, and governance
+      4:
+        headline: Scalable service model supports enterprise AI
+        detail: AI delivered as a service across the organization
+      5:
+        headline: Adaptive operating model continuously optimized
+        detail: Operating model evolves based on performance and demand
+    evidence_signals:
+    - Operating model documentation
+    - Role definitions
+    - Skills matrices
+    - Service catalogs
+    - Support procedures
+    - Governance forums
+    - Training records
+    - Adaptive workforce allocation evidence
+    - Human-machine operating telemetry
+    evidence_by_level:
+      0:
+      - Operating model documentation
+      - Role definitions
+      - Skills matrices
+      - Service catalogs
+      - Support procedures
+      - Governance forums
+      - Training records
+      4:
+      - Adaptive workforce allocation evidence
+      - Human-machine operating telemetry
+- code: VALUE_ECONOMICS
+  name: AI Value Realization & Economics
+  description: |-
+    The AI Factory economic layer: cost visibility and inference economics, value measurement and attribution, portfolio optimization, and business adoption.
+  area_maturity_descriptors:
+    0: No AI operating model exists; roles, processes, and value tracking for AI are undefined
+    1: |-
+      AI initiatives are driven by individuals or small teams, with no formal operating model or value measurement
+    2: Initial operating model and cost awareness emerge, but value realization and scaling remain limited
+    3: |-
+      A defined AI operating model supports enterprise adoption, with structured service delivery and initial value tracking
+    4: |-
+      Operating model enables scalable AI adoption, with integrated FinOps and clear measurement of business value and performance
+    5: |-
+      AI-driven operating model continuously optimizes cost, performance, and value, enabling enterprise-wide, self-sustaining AI adoption
+  criteria:
+  - code: VALUE_ECONOMICS.FINOPS_AND_INFERENCE_ECONOMICS
+    name: FinOps and Inference Economics
+    description: Cost visibility, optimization, and efficiency of AI workloads, especially inference
+    descriptors:
+      0:
+        headline: No visibility into AI costs or usage
+        detail: Spend is uncontrolled and not linked to outcomes
+      1:
+        headline: Basic cost tracking without optimization
+        detail: Visibility exists, but no active cost management
+      2:
+        headline: Initial FinOps practices applied inconsistently
+        detail: Some optimization efforts, but not systematic
+      3:
+        headline: Cost tracked with defined optimization strategies
+        detail: Cost-performance trade-offs actively managed
+      4:
+        headline: FinOps integrated with performance metrics
+        detail: Cost aligned with usage, value, and efficiency
+      5:
+        headline: Real-time optimization of cost and efficiency
+        detail: Continuous cost optimization based on demand
+    evidence_signals:
+    - Chargeback/showback reports
+    - Cost-per-token metrics
+    - Utilization reports
+    - FinOps dashboards
+    - Consumption forecasting
+    - Unit economics models
+    - Automated optimization decisions
+    - Dynamic resource cost controls
+    evidence_by_level:
+      0:
+      - Chargeback/showback reports
+      - Cost-per-token metrics
+      - Utilization reports
+      - FinOps dashboards
+      - Consumption forecasting
+      - Unit economics models
+      4:
+      - Automated optimization decisions
+      - Dynamic resource cost controls
+  - code: VALUE_ECONOMICS.AI_VALUE_MEASUREMENT_ATTRIBUTION
+    name: AI Value Measurement & Attribution
+    description: Measures and attributes business value generated by AI initiatives
+    descriptors:
+      0:
+        headline: No measurement of AI business impact
+        detail: Value unknown or assumed without evidence
+      1:
+        headline: Anecdotal value; no structured metrics
+        detail: Success based on perception, not data
+      2:
+        headline: Initial KPIs defined but inconsistently tracked
+        detail: Metrics exist but lack reliability and coverage
+      3:
+        headline: Value measurement aligned to business outcomes
+        detail: KPIs tied to revenue, cost, or risk
+      4:
+        headline: Attribution models quantify AI contribution
+        detail: Clear linkage between AI and business outcomes
+      5:
+        headline: Real-time value tracking drives decisions
+        detail: Decisions continuously guided by measurable impact
+    evidence_signals:
+    - KPI scorecards
+    - Benefit tracking reports
+    - ROI/TCO models
+    - Use-case value cases
+    - Business outcome metrics
+    - Continuous value optimization evidence
+    - Automated investment signals
+    evidence_by_level:
+      0:
+      - KPI scorecards
+      - Benefit tracking reports
+      - ROI/TCO models
+      - Use-case value cases
+      - Business outcome metrics
+      4:
+      - Continuous value optimization evidence
+      - Automated investment signals
+  - code: VALUE_ECONOMICS.AI_PORTFOLIO_PERFORMANCE_OPTIMIZATION
+    name: AI Portfolio Performance & Optimization
+    description: Manages and optimizes the AI portfolio based on value, cost, and performance
+    descriptors:
+      0:
+        headline: No portfolio view of AI initiatives
+        detail: Initiatives are unmanaged and disconnected
+      1:
+        headline: Independent initiatives without coordination
+        detail: No prioritization or optimization
+      2:
+        headline: Basic portfolio visibility with limited control
+        detail: Some oversight but weak governance
+      3:
+        headline: Portfolio actively managed and prioritized
+        detail: Decisions based on value and alignment
+      4:
+        headline: Continuous optimization across use cases
+        detail: Portfolio refined based on performance
+      5:
+        headline: Autonomous portfolio optimization based on outcomes
+        detail: Portfolio dynamically evolves using real-time data
+    evidence_signals:
+    - Portfolio performance dashboards
+    - Benchmarking outputs
+    - Optimization reviews
+    - Risk/value tradeoff analyses
+    - Intelligent portfolio optimization outputs
+    evidence_by_level:
+      0:
+      - Portfolio performance dashboards
+      - Benchmarking outputs
+      - Optimization reviews
+      - Risk/value tradeoff analyses
+      4:
+      - Intelligent portfolio optimization outputs
+  - code: VALUE_ECONOMICS.AI_ADOPTION_BUSINESS_INTEGRATION
+    name: AI Adoption & Business Integration
+    description: Embeds AI into business processes to ensure adoption and realization of value
+    descriptors:
+      0:
+        headline: AI not integrated into business processes
+        detail: No operational impact from AI initiatives
+      1:
+        headline: Limited adoption in isolated use cases
+        detail: Usage restricted to pilots or niche teams
+      2:
+        headline: Adoption is growing but inconsistent across teams
+        detail: Uneven usage across business units
+      3:
+        headline: AI embedded in key business workflows
+        detail: AI supports core processes and decisions
+      4:
+        headline: Broad enterprise adoption with process redesign
+        detail: Processes redesigned to maximise AI value
+      5:
+        headline: AI is fully integrated, driving continuous transformation
+        detail: AI embedded across enterprise, enabling new ways of working
+    evidence_signals:
+    - Adoption metrics
+    - Process integration evidence
+    - Usage telemetry
+    - Business workflow mappings
+    - Stakeholder surveys
+    - Service consumption metrics
+    - Adaptive enterprise adoption signals
+    - Autonomous process adjustment evidence
+    evidence_by_level:
+      0:
+      - Adoption metrics
+      - Process integration evidence
+      - Usage telemetry
+      - Business workflow mappings
+      - Stakeholder surveys
+      - Service consumption metrics
+      4:
+      - Adaptive enterprise adoption signals
+      - Autonomous process adjustment evidence
