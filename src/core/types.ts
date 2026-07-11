@@ -63,11 +63,12 @@ export interface Rubric {
  * A client's response for one capability: current-state level, and the
  * desired 1–3-year target-state level. Both on the 0–5 scale.
  * `target` must be >= `current` for a meaningful gap (validated by the engine).
+ * During questionnaire flow, either can be null; both must be set to complete.
  */
 export interface CapabilityResponse {
   capabilityId: string;
-  current: MaturityLevel;
-  target: MaturityLevel;
+  current: MaturityLevel | null;
+  target: MaturityLevel | null;
 }
 
 /** The complete set of responses for an assessment (all 14 capabilities). */

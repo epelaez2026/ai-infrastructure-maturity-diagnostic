@@ -39,8 +39,15 @@ export function QuestionnaireFlow({ onComplete, onCancel }: QuestionnaireFlowPro
 
   function handleResponseChange(capabilityId: string, current: MaturityLevel | null, target: MaturityLevel | null) {
     const newResponses = new Map(responses)
-    if (current !== null && target !== null) {
-      newResponses.set(capabilityId, { capabilityId, current, target })
+    const existing = newResponses.get(capabilityId)
+
+    // Allow partial responses: save if either current or target is set
+    if (current !== null || target !== null) {
+      newResponses.set(capabilityId, {
+        capabilityId,
+        current: current ?? existing?.current ?? null,
+        target: target ?? existing?.target ?? null,
+      })
     } else {
       newResponses.delete(capabilityId)
     }
@@ -64,7 +71,10 @@ export function QuestionnaireFlow({ onComplete, onCancel }: QuestionnaireFlowPro
 
   function handleSubmit() {
     if (allAreasComplete) {
-      const allResponses = Array.from(responses.values())
+      // Filter to only include complete responses (both current and target set)
+      const allResponses = Array.from(responses.values()).filter(
+        (r) => r.current !== null && r.target !== null
+      ) as CapabilityResponse[]
       onComplete(allResponses)
     }
   }

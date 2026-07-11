@@ -89,19 +89,22 @@ export function validateResponses(
     }
     seen.add(r.capabilityId);
 
-    if (!isValidLevel(r.current)) {
+    if (r.current === null || !isValidLevel(r.current)) {
       throw new AssessmentValidationError(
         `current level for '${r.capabilityId}' must be an integer 0–5, got ${r.current}.`,
       );
     }
-    if (!isValidLevel(r.target)) {
+    if (r.target === null || !isValidLevel(r.target)) {
       throw new AssessmentValidationError(
         `target level for '${r.capabilityId}' must be an integer 0–5, got ${r.target}.`,
       );
     }
-    if (r.target < r.current) {
+    // At this point, TypeScript knows current and target are non-null due to the checks above
+    const current = r.current as MaturityLevel;
+    const target = r.target as MaturityLevel;
+    if (target < current) {
       throw new AssessmentValidationError(
-        `target (${r.target}) cannot be below current (${r.current}) for '${r.capabilityId}'.`,
+        `target (${target}) cannot be below current (${current}) for '${r.capabilityId}'.`,
       );
     }
   }
@@ -146,15 +149,17 @@ export function scoreAssessment(
 
   for (const area of rubric.areas) {
     const capResults: CapabilityResult[] = area.capabilities.map((cap) => {
-      // Non-null: validateResponses guarantees full coverage.
+      // Non-null: validateResponses guarantees full coverage and non-null values.
       const r = responseById.get(cap.id)!;
+      const current = r.current as MaturityLevel;
+      const target = r.target as MaturityLevel;
       const result: CapabilityResult = {
         capabilityId: cap.id,
         capabilityName: cap.name,
         areaCode: area.code,
-        current: r.current,
-        target: r.target,
-        gap: gap(r.current, r.target),
+        current,
+        target,
+        gap: gap(current, target),
       };
       return result;
     });
