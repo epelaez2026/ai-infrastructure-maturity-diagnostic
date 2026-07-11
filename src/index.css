@@ -33,6 +33,25 @@
   /* Motion */
   --motion-duration-fast: 250ms;
   --motion-duration-normal: 300ms;
+
+  /* Layout-specific variables */
+  --layout-header-height: 56px;
+  --layout-submenu-height: 44px;
+  --layout-total-header: 100px;
+
+  /* Layout colors */
+  --color-header-bg: #f5f7fa;
+  --color-submenu-bg: #1a1a1a;
+  --color-submenu-text: #ffffff;
+  --color-accent: #2f6fd5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-header-bg: #1a1f2a;
+    /* --color-submenu-bg stays #1a1a1a */
+    /* --color-submenu-text stays #ffffff */
+  }
 }
 
 * {
