@@ -1,4 +1,6 @@
 import React from 'react'
+import logoDark from '@/assets/logo/dxc-logo-dark.svg'
+import logoLight from '@/assets/logo/dxc-logo-light.svg'
 
 interface HeaderProps {
   menuOpen: boolean
@@ -16,7 +18,10 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, onMenuToggle }) => {
 
   return (
     <header className="layout-header">
-      <div className="header-logo">DXC</div>
+      <div className="header-logo">
+        <img src={logoDark} alt="DXC" className="header-logo-img header-logo-dark" />
+        <img src={logoLight} alt="DXC" className="header-logo-img header-logo-light" />
+      </div>
       <div className="header-nav-desktop">
         {navItems.map((item) => (
           <button

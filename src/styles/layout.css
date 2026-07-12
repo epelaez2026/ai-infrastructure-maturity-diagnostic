@@ -24,11 +24,54 @@
 
 /* Header Logo */
 .header-logo {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--color-accent);
-  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  height: 32px;
   flex-shrink: 0;
+}
+
+.header-logo-img {
+  height: 32px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+/* Light theme: show dark logo */
+.header-logo-dark {
+  display: block;
+}
+
+.header-logo-light {
+  display: none;
+}
+
+/* Dark theme: show light logo */
+@media (prefers-color-scheme: dark) {
+  .header-logo-dark {
+    display: none;
+  }
+
+  .header-logo-light {
+    display: block;
+  }
+}
+
+/* Manual theme overrides */
+:root[data-theme="light"] .header-logo-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .header-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .header-logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .header-logo-light {
+  display: block;
 }
 
 /* Desktop Navigation */
