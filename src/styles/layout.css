@@ -13,13 +13,13 @@
   top: 0;
   height: var(--layout-header-height);
   background-color: var(--color-header-bg);
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #333;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-8);
   z-index: 1000;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 /* Header Logo */
@@ -90,10 +90,10 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 1px solid #d0d0d0;
+  border: 1px solid #444;
   border-radius: var(--radius-sm);
   background-color: transparent;
-  color: var(--color-text-primary);
+  color: #e0e0e0;
   font-size: 14px;
   cursor: pointer;
   transition: all var(--motion-duration-fast);
@@ -135,9 +135,9 @@
   z-index: 999;
   overflow-x: auto;
   overflow-y: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e0e0e0;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  scrollbar-color: #ccc transparent;
 }
 
 .layout-submenu::-webkit-scrollbar {
@@ -149,12 +149,12 @@
 }
 
 .layout-submenu::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3);
+  background: #ccc;
   border-radius: 2px;
 }
 
 .layout-submenu::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: #999;
 }
 
 /* Submenu Items */
@@ -176,7 +176,7 @@
 }
 
 .submenu-item:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-accent);
 }
 
 .submenu-item:focus-visible {
@@ -232,17 +232,30 @@
 /* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
   .layout-header {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: #222;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
 
   .nav-icon {
-    border-color: #444;
-    color: #e0e0e0;
+    border-color: #333;
+    color: #ccc;
   }
 
   .nav-icon:hover {
     border-color: var(--color-accent);
-    background-color: rgba(47, 111, 213, 0.1);
+    background-color: rgba(47, 111, 213, 0.15);
+  }
+
+  .layout-submenu {
+    border-bottom-color: #ddd;
+  }
+
+  .submenu-item {
+    color: #4b4d5d;
+  }
+
+  .submenu-item:hover {
+    color: var(--color-accent);
   }
 
   .layout-main-content {
@@ -429,13 +442,13 @@
   }
 
   .submenu-item:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: #f0f0f0;
     border-left-color: var(--color-accent);
   }
 
   /* Active state with left border */
   .submenu-item.active {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: #e8e8e8;
     border-left-color: var(--color-accent);
     color: var(--color-accent);
   }
@@ -450,7 +463,7 @@
 @media (prefers-color-scheme: dark) {
   .layout-header {
     background-color: var(--color-header-bg);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: #222;
   }
 
   .header-logo {
@@ -458,12 +471,12 @@
   }
 
   .header-nav-desktop {
-    color: #e0e0e0;
+    color: #ccc;
   }
 
   .nav-icon {
-    border-color: #444;
-    color: #e0e0e0;
+    border-color: #333;
+    color: #ccc;
     background-color: transparent;
   }
 
@@ -485,15 +498,16 @@
 
   .layout-submenu {
     background-color: var(--color-submenu-bg);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: #ddd;
+    scrollbar-color: #999 transparent;
   }
 
   .layout-submenu::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
+    background: #999;
   }
 
   .layout-submenu::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
+    background: #bbb;
   }
 
   .submenu-item {
@@ -501,7 +515,7 @@
   }
 
   .submenu-item:hover {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-accent);
   }
 
   .submenu-item:focus-visible {
@@ -534,7 +548,7 @@
 /* Dark Mode Mobile Responsive */
 @media (prefers-color-scheme: dark) and (max-width: 900px) {
   .header-hamburger span {
-    background-color: #e0e0e0;
+    background-color: #ccc;
   }
 
   .header-hamburger:hover span {
@@ -550,12 +564,12 @@
   }
 
   .submenu-item:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.9);
+    background-color: #e8e8e8;
+    color: var(--color-accent);
   }
 
   .submenu-item.active {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: #e0e0e0;
     border-left-color: var(--color-accent);
     color: var(--color-accent);
   }

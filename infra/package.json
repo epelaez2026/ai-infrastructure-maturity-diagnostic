@@ -1,0 +1,27 @@
+{
+  "name": "ai-diagnostic-infra",
+  "version": "1.0.0",
+  "description": "AWS CDK infrastructure for AI Infrastructure Maturity Diagnostic",
+  "main": "app.ts",
+  "scripts": {
+    "build": "tsc",
+    "cdk": "cdk",
+    "cdk:synth": "cdk synth",
+    "cdk:diff": "cdk diff",
+    "cdk:deploy:dev": "ENVIRONMENT=dev cdk deploy --require-approval=never",
+    "cdk:deploy:staging": "ENVIRONMENT=staging cdk deploy --require-approval=change-only",
+    "cdk:deploy:prod": "ENVIRONMENT=prod cdk deploy --require-approval=change-only"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "aws-cdk": "^2.120.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.500.0",
+    "@aws-sdk/client-ses": "^3.500.0",
+    "aws-cdk-lib": "^2.120.0",
+    "constructs": "^10.0.0",
+    "uuid": "^9.0.1"
+  }
+}

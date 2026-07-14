@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { rubric, scoreAssessment } from './core'
 import { QuestionnaireFlow, MaturityRadar, CapabilityHeatmap } from './components'
+import { LeadCaptureForm } from './components/LeadCaptureForm'
 import { LayoutWrapper } from './components/Layout'
 import './styles/layout.css'
 import type { CapabilityResponse, AssessmentResult } from './core/types'
@@ -245,6 +246,8 @@ function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset:
               <p className="priorities-more">+{result.priorities.length - 5} more priorities</p>
             )}
           </div>
+
+          <LeadCaptureForm />
 
           <div className="results-actions">
             <button onClick={onReset} className="button button-primary">
