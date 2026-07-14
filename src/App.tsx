@@ -3,6 +3,7 @@ import { rubric, scoreAssessment } from './core'
 import { QuestionnaireFlow, MaturityRadar, CapabilityHeatmap } from './components'
 import { LeadCaptureForm } from './components/LeadCaptureForm'
 import { LayoutWrapper } from './components/Layout'
+import { downloadPdf } from './services/pdfGenerator'
 import './styles/layout.css'
 import type { CapabilityResponse, AssessmentResult } from './core/types'
 
@@ -152,6 +153,22 @@ function IntroScreen({ onStart }: { onStart: () => void }) {
 }
 
 function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset: () => void }) {
+  const handleDownloadPDF = async () => {
+    try {
+      const today = new Date().toISOString().split('T')[0]
+      await downloadPdf(result, {
+        generatedDate: today,
+        prospectName: undefined,
+        companyName: undefined,
+        contactUrl: undefined,
+        contactEmail: undefined
+      })
+    } catch (error) {
+      console.error('Failed to download PDF:', error)
+      alert('Failed to generate PDF. Please try again.')
+    }
+  }
+
   return (
     <section className="screen results-screen">
       <div className="screen-container">
@@ -250,11 +267,11 @@ function ResultsScreen({ result, onReset }: { result: AssessmentResult; onReset:
           <LeadCaptureForm />
 
           <div className="results-actions">
-            <button onClick={onReset} className="button button-primary">
-              Start New Assessment
+            <button onClick={handleDownloadPDF} className="button button-primary">
+              Download PDF Report
             </button>
-            <button className="button button-secondary" disabled>
-              Download PDF Report (coming soon)
+            <button onClick={onReset} className="button button-secondary">
+              Start New Assessment
             </button>
           </div>
         </div>
