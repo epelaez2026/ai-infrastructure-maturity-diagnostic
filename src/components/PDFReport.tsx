@@ -3,6 +3,7 @@ import { buildNarrative } from '@/utils/pdfNarrative'
 import { MaturityRadar } from '@/components/MaturityRadar'
 import { rubric } from '@/core'
 import '@/styles/pdf.css'
+import DXCLogo from '@/assets/logo/dxc-logo.svg'
 import type { AssessmentResult } from '@/core/types'
 
 function getTargetTierName(target: number): string {
@@ -53,9 +54,7 @@ export const PDFReport: React.FC<PDFReportProps> = ({
         {/* Header */}
         <div className="pdf-header">
           <div className="pdf-logo">
-            <svg viewBox="0 0 100 30" xmlns="http://www.w3.org/2000/svg">
-              <text x="0" y="24" fontSize="24" fontWeight="700" fontFamily="Arial, sans-serif" fill="#1d2833">DXC</text>
-            </svg>
+            <img src={DXCLogo} alt="DXC Logo" />
           </div>
           <div className="pdf-header-content">
             <div className="pdf-title">AI Infrastructure Maturity</div>
