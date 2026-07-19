@@ -69,64 +69,67 @@ export const PDFReport: React.FC<PDFReportProps> = ({
           </p>
         </div>
 
-        {/* Headline Cards with Explanatory Text */}
+        {/* Headline Cards with Explanatory Text — 2x2 Grid Layout */}
+        <div className="pdf-cards-wrapper">
+          <div className="pdf-cards-grid">
+            {/* Overall Maturity Card */}
+            <div className="pdf-card-with-explanation">
+              <div className="pdf-card">
+                <div className="pdf-card-label">Overall Maturity</div>
+                <div className="pdf-card-value">{result.overallCurrent.toFixed(1)}</div>
+                <div className="pdf-card-title">out of 5</div>
+                <div className="pdf-body-small">{result.overallTier.name}</div>
+              </div>
+              <div className="pdf-explanation">
+                <p className="pdf-explanation-text">
+                  Your current AI infrastructure maturity, scored from 0 (No AI Readiness) to 5 (Autonomous AI Infrastructure) across four transformation areas. <strong>It reflects how ready your foundations, operations, and governance are to run AI reliably and at scale today</strong> — an indicative baseline, not a definitive audit.
+                </p>
+              </div>
+            </div>
 
-        {/* Overall Maturity Card */}
-        <div className="pdf-card-with-explanation">
-          <div className="pdf-card">
-            <div className="pdf-card-label">Overall Maturity</div>
-            <div className="pdf-card-value">{result.overallCurrent.toFixed(1)}</div>
-            <div className="pdf-card-title">out of 5</div>
-            <div className="pdf-body-small">{result.overallTier.name}</div>
-          </div>
-          <div className="pdf-explanation">
-            <p className="pdf-explanation-text">
-              Your current AI infrastructure maturity, scored from 0 (No AI Readiness) to 5 (Autonomous AI Infrastructure) across four transformation areas. <strong>It reflects how ready your foundations, operations, and governance are to run AI reliably and at scale today</strong> — an indicative baseline, not a definitive audit.
-            </p>
-          </div>
-        </div>
+            {/* Target Maturity Card */}
+            <div className="pdf-card-with-explanation">
+              <div className="pdf-card">
+                <div className="pdf-card-label">Target Maturity</div>
+                <div className="pdf-card-value">{result.overallTarget.toFixed(1)}</div>
+                <div className="pdf-card-title">1–3 year goal</div>
+                <div className="pdf-body-small">{getTargetTierName(result.overallTarget)}</div>
+              </div>
+              <div className="pdf-explanation">
+                <p className="pdf-explanation-text">
+                  <strong>The maturity level you aim to reach over a 1 to 3-year horizon</strong>, on the same 0–5 scale. It expresses ambition, not a prediction: how capable your AI infrastructure needs to become to support your intended use cases and business outcomes. The right target is rarely 5 — it's the level your strategy actually requires.
+                </p>
+              </div>
+            </div>
 
-        {/* Target Maturity Card */}
-        <div className="pdf-card-with-explanation">
-          <div className="pdf-card">
-            <div className="pdf-card-label">Target Maturity</div>
-            <div className="pdf-card-value">{result.overallTarget.toFixed(1)}</div>
-            <div className="pdf-card-title">1–3 year goal</div>
-            <div className="pdf-body-small">{getTargetTierName(result.overallTarget)}</div>
-          </div>
-          <div className="pdf-explanation">
-            <p className="pdf-explanation-text">
-              <strong>The maturity level you aim to reach over a 1 to 3-year horizon</strong>, on the same 0–5 scale. It expresses ambition, not a prediction: how capable your AI infrastructure needs to become to support your intended use cases and business outcomes. The right target is rarely 5 — it's the level your strategy actually requires.
-            </p>
-          </div>
-        </div>
+            {/* Transformation Gap Card */}
+            <div className="pdf-card-with-explanation">
+              <div className="pdf-card">
+                <div className="pdf-card-label">Transformation Gap</div>
+                <div className="pdf-card-value">{result.overallGap.toFixed(1)}</div>
+                <div className="pdf-card-title">levels</div>
+                <div className="pdf-body-small">Current to target</div>
+              </div>
+              <div className="pdf-explanation">
+                <p className="pdf-explanation-text">
+                  The distance between your current and target maturity, expressed in levels. <strong>It signals the scale of change ahead: a larger gap means more foundational work across people, process, and technology</strong>. It helps frame the ambition and effort of the journey, and where sequencing and prioritization will matter most.
+                </p>
+              </div>
+            </div>
 
-        {/* Transformation Gap Card */}
-        <div className="pdf-card-with-explanation">
-          <div className="pdf-card">
-            <div className="pdf-card-label">Transformation Gap</div>
-            <div className="pdf-card-value">{result.overallGap.toFixed(1)}</div>
-            <div className="pdf-card-title">levels</div>
-            <div className="pdf-body-small">Current to target</div>
-          </div>
-          <div className="pdf-explanation">
-            <p className="pdf-explanation-text">
-              The distance between your current and target maturity, expressed in levels. <strong>It signals the scale of change ahead: a larger gap means more foundational work across people, process, and technology</strong>. It helps frame the ambition and effort of the journey, and where sequencing and prioritization will matter most.
-            </p>
-          </div>
-        </div>
-
-        {/* Starting Point Card */}
-        <div className="pdf-card-with-explanation">
-          <div className="pdf-card">
-            <div className="pdf-card-label">Starting Point</div>
-            <div className="pdf-card-title">{result.bindingConstraint.capabilityName}</div>
-            <div className="pdf-body-small">Lowest current capability</div>
-          </div>
-          <div className="pdf-explanation">
-            <p className="pdf-explanation-text">
-              <strong>The capability with the lowest current maturity — a natural place to begin</strong>. Because weak foundations constrain everything built on top of them, addressing the lowest capability first often unlocks progress elsewhere. It highlights where early focus tends to yield the most leverage, not the only area that needs attention.
-            </p>
+            {/* Starting Point Card */}
+            <div className="pdf-card-with-explanation">
+              <div className="pdf-card">
+                <div className="pdf-card-label">Starting Point</div>
+                <div className="pdf-card-title">{result.bindingConstraint.capabilityName}</div>
+                <div className="pdf-body-small">Lowest current capability</div>
+              </div>
+              <div className="pdf-explanation">
+                <p className="pdf-explanation-text">
+                  <strong>The capability with the lowest current maturity — a natural place to begin</strong>. Because weak foundations constrain everything built on top of them, addressing the lowest capability first often unlocks progress elsewhere. It highlights where early focus tends to yield the most leverage, not the only area that needs attention.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
