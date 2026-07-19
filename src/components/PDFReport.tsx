@@ -3,7 +3,6 @@ import { buildNarrative } from '@/utils/pdfNarrative'
 import { MaturityRadar } from '@/components/MaturityRadar'
 import { rubric } from '@/core'
 import '@/styles/pdf.css'
-import DXCLogo from '@/assets/logo/dxc-logo.svg'
 import type { AssessmentResult } from '@/core/types'
 
 function getTargetTierName(target: number): string {
@@ -54,7 +53,22 @@ export const PDFReport: React.FC<PDFReportProps> = ({
         {/* Header */}
         <div className="pdf-header">
           <div className="pdf-logo">
-            <img src={DXCLogo} alt="DXC Logo" />
+            <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg" width="100" height="28">
+              <defs>
+                <style>
+                  {`.st0 { fill: url(#radial-gradient); }`}
+                </style>
+                <radialGradient id="radial-gradient" cx="-528.1" cy="658" fx="-528.1" fy="658" r="1" gradientTransform="translate(245234.6 54638.5) rotate(-15.8) scale(418.1 -180.8)" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#fbb77e"/>
+                  <stop offset=".2" stopColor="#faa863"/>
+                  <stop offset=".3" stopColor="#f9a061"/>
+                  <stop offset=".6" stopColor="#f47d54"/>
+                  <stop offset=".8" stopColor="#b78a99"/>
+                  <stop offset="1" stopColor="#6d94cd"/>
+                </radialGradient>
+              </defs>
+              <path className="st0" d="M220.1,60.8c32.9,0,59.6,26.7,59.6,59.5,0,32.8-26.7,59.5-59.6,59.5H61v-24.3h159.1c19.5,0,35.3-15.8,35.3-35.2s-15.8-35.2-35.3-35.2H61v-24.3h159.1ZM798,85h-159.1c-19.5,0-35.3,15.8-35.3,35.2s15.8,35.2,35.3,35.2h159.1v24.3h-159.1c-32.9,0-59.6-26.7-59.6-59.5,0-32.8,26.7-59.5,59.6-59.5h159.1v24.3ZM556.1,85c-26,0-44.2,11.5-63.6,23.7-6.3,4-12.6,7.9-19.3,11.5,6.6,3.6,13,7.5,19.3,11.5,19.3,12.2,37.6,23.7,63.6,23.7v24.3c-33,0-56.1-14.6-76.5-27.4-17-10.7-31.6-19.9-49.5-19.9s-32.6,9.2-49.5,19.9c-20.4,12.8-43.5,27.4-76.5,27.4v-24.3c26,0,44.2-11.5,63.6-23.7,6.3-4,12.6-7.9,19.3-11.5-6.6-3.6-13-7.5-19.3-11.5-19.3-12.2-37.6-23.7-63.6-23.7v-24.3c33,0,56.1,14.6,76.5,27.4,17,10.7,31.6,19.9,49.5,19.9h0c17.9,0,32.6-9.2,49.5-19.9,20.4-12.8,43.5-27.4,76.5-27.4v24.3Z"/>
+            </svg>
           </div>
           <div className="pdf-header-content">
             <div className="pdf-title">AI Infrastructure Maturity</div>
