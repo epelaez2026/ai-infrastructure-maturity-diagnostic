@@ -156,10 +156,6 @@
 
 /* 2x2 Grid for Summary Cards */
 .pdf-cards-wrapper {
-  border: 3px solid #FFFF00;
-  border-radius: 12px;
-  padding: 16px;
-  background: #fafafa;
   margin-bottom: 16px;
   page-break-inside: avoid;
 }
@@ -250,16 +246,12 @@
 }
 
 /* Special handling for Starting Point card (4th card) */
-.pdf-cards-grid .pdf-card-with-explanation:nth-child(4) .pdf-card-value {
-  font-size: 28px;
-}
-
-.pdf-cards-grid .pdf-card-with-explanation:nth-child(4) .pdf-card-label {
-  font-size: 9px;
-}
-
 .pdf-cards-grid .pdf-card-with-explanation:nth-child(4) .pdf-card-title {
-  font-size: 9px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-accent-orange, #FFAE41);
+  line-height: 1;
+  margin: 4px 0;
 }
 
 /* ============================================================================
