@@ -34,12 +34,12 @@ export async function generatePdf(
   const React = await import('react')
   const { createRoot } = await import('react-dom/client')
 
-  // Create a temporary container
+  // Create a temporary container (landscape orientation)
   const container = document.createElement('div')
   container.style.position = 'absolute'
   container.style.left = '-9999px'
   container.style.top = '-9999px'
-  container.style.width = pageSize === 'a4' ? '210mm' : '8.5in'
+  container.style.width = pageSize === 'a4' ? '297mm' : '11in'
   container.style.backgroundColor = 'white'
   document.body.appendChild(container)
 
