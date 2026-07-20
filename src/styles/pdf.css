@@ -5,7 +5,7 @@
    ============================================================================ */
 
 @page {
-  size: letter; /* 8.5" × 11" — switch to A4 via component prop if needed */
+  size: landscape letter; /* 11" × 8.5" landscape — switch to A4 via component prop if needed */
   margin: 0.8in 0.75in; /* 20mm / 19mm margins */
   padding: 0;
 }
@@ -16,7 +16,7 @@
 
 .pdf-container {
   width: 100%;
-  max-width: 8.5in;
+  max-width: 11in;
   background: white;
   color: #1d2833;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -27,8 +27,8 @@
 }
 
 .pdf-page {
-  width: 8.5in;
-  min-height: 11in;
+  width: 11in;
+  min-height: 8.5in;
   page-break-after: always;
   padding: 0;
   margin: 0;
@@ -652,10 +652,10 @@
    ============================================================================ */
 
 .pdf-container.pdf-a4 {
-  max-width: 210mm;
+  max-width: 297mm;
 }
 
 @page :root.pdf-a4 {
-  size: A4;
+  size: A4 landscape;
   margin: 20mm 19mm;
 }

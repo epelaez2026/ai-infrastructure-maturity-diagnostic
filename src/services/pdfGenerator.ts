@@ -68,11 +68,11 @@ export async function generatePdf(
       allowTaint: true
     })
 
-    // Create PDF
-    const pageWidth = pageSize === 'a4' ? 210 : 215.9 // mm
-    const pageHeight = pageSize === 'a4' ? 297 : 279.4 // mm
+    // Create PDF in landscape orientation
+    const pageWidth = pageSize === 'a4' ? 297 : 279.4 // mm (landscape)
+    const pageHeight = pageSize === 'a4' ? 210 : 215.9 // mm (landscape)
     const pdf = new jsPDF({
-      orientation: 'portrait',
+      orientation: 'landscape',
       unit: 'mm',
       format: pageSize === 'a4' ? 'a4' : 'letter'
     })
