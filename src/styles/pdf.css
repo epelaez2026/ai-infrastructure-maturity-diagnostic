@@ -509,6 +509,86 @@
 }
 
 /* ============================================================================
+   Radar & Matrix Layout
+   ============================================================================ */
+
+.pdf-radar-matrix-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  margin-top: 12px;
+  page-break-inside: avoid;
+}
+
+.pdf-radar-section {
+  flex: 1;
+}
+
+.pdf-matrix-section {
+  flex: 1.5;
+  overflow-x: auto;
+}
+
+.pdf-maturity-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.pdf-matrix-header {
+  background: #f9f9f9;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pdf-matrix-header th {
+  padding: 6px 4px;
+  text-align: center;
+  font-weight: 600;
+  color: #1d2833;
+  border-right: 1px solid #e0e0e0;
+}
+
+.pdf-matrix-level-col {
+  border-right: 5px solid var(--color-accent-orange, #FFAE41) !important;
+  text-align: left;
+  min-width: 80px;
+}
+
+.pdf-matrix-level {
+  font-size: 7px;
+}
+
+.pdf-matrix-body tr {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pdf-matrix-body td {
+  padding: 6px 4px;
+  border-right: 1px solid #e0e0e0;
+  vertical-align: top;
+  font-size: 8px;
+  color: #555;
+  line-height: 1.3;
+}
+
+.pdf-matrix-area {
+  font-weight: 600;
+  color: #1d2833;
+  border-right: 5px solid var(--color-accent-orange, #FFAE41) !important;
+  background: #fff;
+  min-width: 80px;
+  text-align: left;
+  padding: 6px 4px;
+}
+
+.pdf-matrix-cell {
+  background: #fafafa;
+  min-height: 30px;
+}
+
+/* ============================================================================
    Print Media Queries
    ============================================================================ */
 

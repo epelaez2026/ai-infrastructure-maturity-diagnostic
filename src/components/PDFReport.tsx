@@ -150,13 +150,50 @@ export const PDFReport: React.FC<PDFReportProps> = ({
           </div>
         </div>
 
-        {/* Radar Chart */}
-        <div className="pdf-chart-container">
-          <div style={{ position: 'relative', width: '100%', height: '200px' }}>
-            <MaturityRadar result={result} />
-          </div>
-          <div className="pdf-chart-legend">
-            ■ Current State (solid) · □ Target State (dashed)
+        {/* Radar Chart & Maturity Matrix Section */}
+        <div className="pdf-section">
+          <h2 className="pdf-section-heading">AI Transformation Areas Maturity - Early Indications</h2>
+
+          <div className="pdf-radar-matrix-container">
+            {/* Radar Chart */}
+            <div className="pdf-radar-section">
+              <div style={{ position: 'relative', width: '100%', height: '180px' }}>
+                <MaturityRadar result={result} />
+              </div>
+              <div className="pdf-chart-legend">
+                ■ Current State (solid) · □ Target State (dashed)
+              </div>
+            </div>
+
+            {/* Maturity Matrix */}
+            <div className="pdf-matrix-section">
+              <table className="pdf-maturity-matrix">
+                <thead className="pdf-matrix-header">
+                  <tr>
+                    <th className="pdf-matrix-level-col">LEVEL</th>
+                    <th className="pdf-matrix-level">LEVEL 0<br/>No AI Readiness</th>
+                    <th className="pdf-matrix-level">LEVEL 1<br/>Experimental,<br/>Isolated AI</th>
+                    <th className="pdf-matrix-level">LEVEL 2<br/>Emerging AI<br/>Capability</th>
+                    <th className="pdf-matrix-level">LEVEL 3<br/>Structured AI<br/>Platform</th>
+                    <th className="pdf-matrix-level">LEVEL 4<br/>Optimized AI<br/>Factory</th>
+                    <th className="pdf-matrix-level">LEVEL 5<br/>Autonomous AI<br/>Infrastructure</th>
+                  </tr>
+                </thead>
+                <tbody className="pdf-matrix-body">
+                  {result.areas.map(area => (
+                    <tr key={area.code}>
+                      <td className="pdf-matrix-area">{area.name}</td>
+                      <td className="pdf-matrix-cell">No strategy; limited capability</td>
+                      <td className="pdf-matrix-cell">Pilot initiatives; basic structure</td>
+                      <td className="pdf-matrix-cell">Emerging approach; framework defined</td>
+                      <td className="pdf-matrix-cell">Formal structure; aligned to business</td>
+                      <td className="pdf-matrix-cell">Mature capabilities; continuous improvement</td>
+                      <td className="pdf-matrix-cell">Autonomous optimization; self-governing</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
