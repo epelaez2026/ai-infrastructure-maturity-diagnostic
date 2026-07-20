@@ -34,12 +34,16 @@ export async function generatePdf(
   const React = await import('react')
   const { createRoot } = await import('react-dom/client')
 
-  // Create a temporary container (landscape orientation)
+  // 16:9 PowerPoint slide dimensions in points (13.333in × 7.5in = 960pt × 540pt)
+  const SLIDE_W_PT = 960
+  const SLIDE_H_PT = 540
+
+  // Create a temporary container sized to the slide width (1280px = 16:9 canvas)
   const container = document.createElement('div')
   container.style.position = 'absolute'
   container.style.left = '-9999px'
   container.style.top = '-9999px'
-  container.style.width = pageSize === 'a4' ? '297mm' : '11in'
+  container.style.width = '1280px'
   container.style.backgroundColor = 'white'
   document.body.appendChild(container)
 
@@ -59,63 +63,33 @@ export async function generatePdf(
     // Wait for rendering
     await new Promise(resolve => setTimeout(resolve, 500))
 
-    // Capture the rendered report as an image
-    const canvas = await html2canvas(container, {
-      scale: 2, // Higher quality
-      backgroundColor: '#ffffff',
-      logging: false,
-      useCORS: true,
-      allowTaint: true
-    })
-
-    // Create PDF in landscape orientation
-    const pageWidth = pageSize === 'a4' ? 297 : 279.4 // mm (landscape)
-    const pageHeight = pageSize === 'a4' ? 210 : 215.9 // mm (landscape)
+    // Create PDF at exact 16:9 slide dimensions
     const pdf = new jsPDF({
       orientation: 'landscape',
-      unit: 'mm',
-      format: pageSize === 'a4' ? 'a4' : 'letter'
+      unit: 'pt',
+      format: [SLIDE_W_PT, SLIDE_H_PT]
     })
 
-    // Calculate image dimensions to fit on page
-    const imgWidth = pageWidth - 20 // 10mm margins on each side
-    const imgHeight = (canvas.height * imgWidth) / canvas.width
+    // Capture each slide as its own full-bleed page
+    const slides = Array.from(container.querySelectorAll<HTMLElement>('.pdf-slide'))
 
-    let imgData = canvas.toDataURL('image/png')
+    for (let i = 0; i < slides.length; i++) {
+      const canvas = await html2canvas(slides[i], {
+        scale: 2, // Higher quality
+        backgroundColor: '#ffffff',
+        logging: false,
+        useCORS: true,
+        allowTaint: true
+      })
 
-    // For multi-page reports, we need to split the image
-    const totalPages = Math.ceil(imgHeight / (pageHeight - 20)) // 10mm top + bottom margins
+      const imgData = canvas.toDataURL('image/png')
 
-    for (let page = 0; page < totalPages; page++) {
-      if (page > 0) {
-        pdf.addPage()
+      if (i > 0) {
+        pdf.addPage([SLIDE_W_PT, SLIDE_H_PT], 'landscape')
       }
 
-      // Calculate the portion of the image to display on this page
-      const pageHeightInImage = (pageHeight - 20) * (canvas.height / imgHeight)
-      const yOffsetInImage = page * pageHeightInImage
-
-      // Create a temporary canvas for this page portion
-      const pageCanvas = document.createElement('canvas')
-      pageCanvas.width = canvas.width
-      pageCanvas.height = Math.min(pageHeightInImage, canvas.height - yOffsetInImage)
-
-      const ctx = pageCanvas.getContext('2d')
-      if (ctx) {
-        ctx.drawImage(
-          canvas,
-          0,
-          yOffsetInImage,
-          canvas.width,
-          pageCanvas.height,
-          0,
-          0,
-          canvas.width,
-          pageCanvas.height
-        )
-        imgData = pageCanvas.toDataURL('image/png')
-        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, (pageCanvas.height * imgWidth) / canvas.width)
-      }
+      // Each slide is a true 16:9 canvas, so it maps full-bleed onto the page
+      pdf.addImage(imgData, 'PNG', 0, 0, SLIDE_W_PT, SLIDE_H_PT)
     }
 
     // Get PDF as Blob
