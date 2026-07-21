@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 2 — Maturity Matrix (16:9)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FFAE41;
+    --orange-soft: #fff3e0;
+    --blue: #4995FF;
+    --gap-blue: #d4e4fb;
+    --ink: #1d2833;
+    --muted: #6b7683;
+    --faint: #9aa4ae;
+    --line: #e2e5e9;
+    --hdr-bg: #f6f0e8;
+    --page-bg: #d8dbe0;
+  }
+
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--page-bg);
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  /* True 16:9 PowerPoint slide */
+  .slide {
+    width: 100%;
+    max-width: 1280px;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    padding: 2.4% 3.4% 2.0%;
+    position: relative;
+  }
+
+  /* ---------- Header ---------- */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1.0%;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .header-titles { display: flex; flex-direction: column; }
+  .header-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 3px;
+  }
+  .header-title { font-size: 1.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.4px; }
+  .header-logo { flex-shrink: 0; padding-top: 2px; }
+  .header-logo svg { width: 112px; height: auto; display: block; }
+
+  /* ---------- Matrix ---------- */
+  .matrix-wrap { flex: 1; display: flex; flex-direction: column; padding-top: 1.4%; min-height: 0; }
+
+  table.matrix {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.matrix col.level-col { width: 12%; }
+  table.matrix col.area-col  { width: 22%; }
+
+  /* Column headers */
+  .matrix thead th {
+    background: var(--hdr-bg);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 8px 10px;
+    border-right: 1px solid #fff;
+    vertical-align: middle;
+  }
+  .matrix thead th.corner {
+    background: #fff;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+  .matrix thead th.corner .corner-a { color: var(--muted); }
+  .matrix thead th.corner .corner-b { color: var(--orange); font-weight: 700; }
+
+  /* Level label cells */
+  .matrix td.level-label {
+    border-right: 5px solid var(--orange);
+    padding: 6px 10px;
+    vertical-align: middle;
+  }
+  .matrix td.level-label .lvl-num {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--orange);
+  }
+  .matrix td.level-label .lvl-name {
+    font-size: 0.86rem; font-weight: 700; color: var(--ink); line-height: 1.1; margin-top: 2px;
+  }
+  .matrix tr:nth-child(even) td.level-label { background: #faf7f2; }
+
+  /* Content cells */
+  .matrix td.cell {
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    font-size: 0.63rem;
+    line-height: 1.32;
+    color: #4a545e;
+    vertical-align: top;
+  }
+  .matrix tr:nth-child(even) td.cell { background: #fbfcfd; }
+
+  /* Current / Target / Gap treatments */
+  .matrix td.cell.current {
+    background: var(--orange-soft) !important;
+    box-shadow: inset 0 0 0 2px var(--orange);
+    color: var(--ink);
+  }
+  .matrix td.cell.target {
+    box-shadow: inset 0 0 0 2px var(--blue);
+    color: var(--ink);
+  }
+  .matrix td.cell.gap { background: var(--gap-blue) !important; }
+
+  .tag {
+    display: block;
+    width: fit-content;
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+  .tag.current { background: var(--orange); color: #3a2c12; }
+  .tag.target { background: var(--blue); color: #fff; }
+
+  /* ---------- Legend + footer ---------- */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.0%;
+    margin-top: 1.0%;
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .legend { display: flex; gap: 18px; align-items: center; font-size: 0.66rem; color: var(--muted); }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 16px; height: 12px; border-radius: 2px; }
+  .sw.current { background: var(--orange-soft); box-shadow: inset 0 0 0 2px var(--orange); }
+  .sw.target { box-shadow: inset 0 0 0 2px var(--blue); }
+  .sw.gap { background: var(--gap-blue); border: 1px solid var(--line); }
+  .footer-meta { font-size: 0.62rem; color: var(--faint); display: flex; gap: 16px; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <!-- Header -->
+    <div class="slide-header">
+      <div class="header-titles">
+        <div class="header-eyebrow">Indicative Self-Assessment</div>
+        <div class="header-title">AI Transformation Areas — Maturity by Level</div>
+      </div>
+      <div class="header-logo">
+        <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="rg" cx="-528.1" cy="658" fx="-528.1" fy="658" r="1" gradientTransform="translate(245234.6 54638.5) rotate(-15.8) scale(418.1 -180.8)" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fbb77e"/><stop offset=".2" stop-color="#faa863"/>
+              <stop offset=".3" stop-color="#f9a061"/><stop offset=".6" stop-color="#f47d54"/>
+              <stop offset=".8" stop-color="#b78a99"/><stop offset="1" stop-color="#6d94cd"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#rg)" d="M220.1,60.8c32.9,0,59.6,26.7,59.6,59.5,0,32.8-26.7,59.5-59.6,59.5H61v-24.3h159.1c19.5,0,35.3-15.8,35.3-35.2s-15.8-35.2-35.3-35.2H61v-24.3h159.1ZM798,85h-159.1c-19.5,0-35.3,15.8-35.3,35.2s15.8,35.2,35.3,35.2h159.1v24.3h-159.1c-32.9,0-59.6-26.7-59.6-59.5,0-32.8,26.7-59.5,59.6-59.5h159.1v24.3ZM556.1,85c-26,0-44.2,11.5-63.6,23.7-6.3,4-12.6,7.9-19.3,11.5,6.6,3.6,13,7.5,19.3,11.5,19.3,12.2,37.6,23.7,63.6,23.7v24.3c-33,0-56.1-14.6-76.5-27.4-17-10.7-31.6-19.9-49.5-19.9s-32.6,9.2-49.5,19.9c-20.4,12.8-43.5,27.4-76.5,27.4v-24.3c26,0,44.2-11.5,63.6-23.7,6.3-4,12.6-7.9,19.3-11.5-6.6-3.6-13-7.5-19.3-11.5-19.3-12.2-37.6-23.7-63.6-23.7v-24.3c33,0,56.1,14.6,76.5,27.4,17,10.7,31.6,19.9,49.5,19.9h0c17.9,0,32.6-9.2,49.5-19.9,20.4-12.8,43.5-27.4,76.5-27.4v24.3Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Matrix -->
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <colgroup>
+          <col class="level-col"><col class="area-col"><col class="area-col"><col class="area-col"><col class="area-col">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="corner"><span class="corner-a">Maturity Level</span><br><span class="corner-b">Transformation Areas ▸</span></th>
+            <th>Intent &amp; Governance</th>
+            <th>Platform &amp; Infrastructure</th>
+            <th>Engineering &amp; Operations</th>
+            <th>AI Value Realisation &amp; Economics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Level 5 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 5</div><div class="lvl-name">Autonomous AI Infrastructure</div></td>
+            <td class="cell">Dynamic, policy-driven governance operates in real time. AI strategy, risk, and data controls are continuously optimised across the enterprise.</td>
+            <td class="cell">Infrastructure dynamically allocates resources across environments, optimising performance, cost, and energy in real time.</td>
+            <td class="cell">AI operations are self-optimising, with automated tuning, predictive scaling, and continuous improvement across models and infrastructure.</td>
+            <td class="cell">AI-driven spend model continuously optimises cost, performance, and value, delivering enterprise-wide AI adoption.</td>
+          </tr>
+          <!-- Level 4 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 4</div><div class="lvl-name">Optimized AI Factory</div></td>
+            <td class="cell">Governance, risk, and data frameworks are fully integrated, enabling scalable, compliant AI delivery aligned to measurable business outcomes.</td>
+            <td class="cell target"><span class="tag target">Target</span>Infrastructure operates as an integrated AI Factory, optimised for performance, utilisation, and cost across distributed environments.</td>
+            <td class="cell">Operations are highly automated and optimised, with advanced observability, performance tuning, and continuous lifecycle management.</td>
+            <td class="cell">Operating model enables scalable AI adoption, with integrated FinOps and clear measurement of business value.</td>
+          </tr>
+          <!-- Level 3 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 3</div><div class="lvl-name">Structured AI Platform</div></td>
+            <td class="cell target"><span class="tag target">Target</span>Enterprise-wide AI strategy, governance, and data management practices are formalised, enabling consistent prioritisation and controlled deployment.</td>
+            <td class="cell gap">A hybrid AI platform is established across on-prem, cloud, and edge, with standardised architectures for compute, storage, and networking.</td>
+            <td class="cell">Standardised engineering and operational practices enable reliable deployment, monitoring, and lifecycle management of AI models.</td>
+            <td class="cell target"><span class="tag target">Target</span>A defined AI operating model supports enterprise adoption, with structured service delivery and initial value tracking.</td>
+          </tr>
+          <!-- Level 2 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 2</div><div class="lvl-name">Emerging AI Capability</div></td>
+            <td class="cell gap">Initial AI strategy and governance concepts are defined but inconsistently applied; data readiness improves, though fragmentation persists.</td>
+            <td class="cell gap">Initial infrastructure investments (e.g., GPUs, data pipelines) are introduced, but lack scalability, integration, and portability.</td>
+            <td class="cell target"><span class="tag target">Target</span>Basic MLOps practices emerge, but remain inconsistent; monitoring, reliability, and lifecycle management are partially defined.</td>
+            <td class="cell gap">Initial operating model and cost awareness emerge, though value realisation and scaling remain limited.</td>
+          </tr>
+          <!-- Level 1 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 1</div><div class="lvl-name">Experimental, Isolated AI</div></td>
+            <td class="cell current"><span class="tag current">Current</span>AI experiments emerge in silos, driven by local teams without alignment to business goals, governance frameworks, or enterprise data strategy.</td>
+            <td class="cell current"><span class="tag current">Current</span>AI workloads rely on public cloud or isolated environments; no standardised infrastructure or hybrid architecture exists.</td>
+            <td class="cell current"><span class="tag current">Current</span>AI development and operations are ad hoc, with limited tooling, no lifecycle management, and minimal operational oversight.</td>
+            <td class="cell current"><span class="tag current">Current</span>AI initiatives are driven by individuals or small teams, with no formal operating model or value measurement.</td>
+          </tr>
+          <!-- Level 0 -->
+          <tr>
+            <td class="level-label"><div class="lvl-num">Level 0</div><div class="lvl-name">No AI Readiness</div></td>
+            <td class="cell">No AI strategy or governance exists; initiatives are absent or disconnected from business priorities, and data readiness and oversight are lacking.</td>
+            <td class="cell">Infrastructure is traditional and not AI-ready, lacking accelerated compute, data pipelines, or connectivity required for AI workloads.</td>
+            <td class="cell">No AI engineering or operational capabilities exist; processes are manual and not designed for AI workloads.</td>
+            <td class="cell">No AI operating model exists; roles, processes, and value tracking for AI are undefined.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Legend + footer -->
+    <div class="slide-footer">
+      <div class="legend">
+        <div class="legend-item"><span class="sw current"></span> Current state of maturity</div>
+        <div class="legend-item"><span class="sw target"></span> Target state (1–3 year)</div>
+        <div class="legend-item"><span class="sw gap"></span> Identified gap</div>
+      </div>
+      <div class="footer-meta">
+        <span>Slide 2</span>
+        <span>© 2026 DXC Technology</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

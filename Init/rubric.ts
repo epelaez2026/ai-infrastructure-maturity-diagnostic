@@ -1,4 +1,4 @@
-// AUTO-GENERATED from CF_AI_Infrastructure_Maturity_Model_Tool_V0_4_US.xlsx (gold source).
+// AUTO-GENERATED TypeScript from CF_AI_Infrastructure_Maturity_Model_Tool_V0_4_US.xlsx (gold source).
 // Do not edit by hand. Regenerate via scripts/generate_rubric.py when the gold source changes.
 // Content: 4 transformation areas -> 14 capabilities -> 6 maturity levels (0-5).
 

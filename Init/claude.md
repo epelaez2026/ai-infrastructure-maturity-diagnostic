@@ -173,7 +173,7 @@ spelling directly (e.g. Optimization, Realization) — no normalization step nee
   result set into a branded 2-page PDF takeaway matching the offering's "2-page
   self-assessment" artifact. Frontend can develop against a mock until this exists.
 - **Explicitly NOT in V1:** user accounts / auth, saved sessions, an admin portal,
-  a client database of assessment history, and any LLM inference call. Do not add
+  a client  of assessment history, and any LLM inference call. Do not add
   these without an explicit scope change recorded in this file.
 
 ### Data & privacy
