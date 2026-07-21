@@ -1,6 +1,7 @@
 import React from 'react'
 import { rubric } from '@/core'
 import { maturityMatrix } from '@/core/maturityMatrix'
+import { transitionFor, rationaleIntroFor, iconFor } from '@/core/capabilityTransitions'
 import '@/styles/pdf.css'
 import type { AssessmentResult } from '@/core/types'
 
@@ -97,6 +98,19 @@ export const PDFReport: React.FC<PDFReportProps> = ({ result, metadata }) => {
 
   // Maturity matrix rows render from Level 5 (top) down to Level 0 (bottom).
   const levelsDescending = [5, 4, 3, 2, 1, 0]
+
+  // Slide 3 — top transformation priorities (largest gap first; N kept at 5).
+  // priorities arrive pre-sorted by descending gap, so the first shown item
+  // carries the largest gap and drives the intro's wide/moderate framing.
+  const topPriorities = result.priorities.slice(0, 5)
+  const topGap = topPriorities.length > 0 ? topPriorities[0].gap : 0
+
+  // Gap bar: the ONE diagnostic figure allowed on slide 3 (documented exception
+  // in SLIDE3_TRANSITION_NARRATIVE_INSTRUCTION.md). Shown only as a relative
+  // orange bar — never a number — normalized against the 0–5 maturity scale.
+  const GAP_SCALE_MAX = 5
+  const gapBarPct = (gap: number) =>
+    Math.max(0, Math.min(1, gap / GAP_SCALE_MAX)) * 100
 
   return (
     <div className="pdf-container">
@@ -257,31 +271,53 @@ export const PDFReport: React.FC<PDFReportProps> = ({ result, metadata }) => {
           SLIDE 3 — Top Transformation Priorities
           ============================================================ */}
       <div className="pdf-slide">
-        <SlideHeader title="Top Transformation Priorities" />
+        <SlideHeader title="What Moving From Current to Target Means" />
 
-        <div className="slide-body">
-          <ul className="pdf-list">
-            {result.priorities.slice(0, 5).map((priority, idx) => (
-              <li key={priority.capabilityId} className="pdf-list-item">
-                <div className="pdf-list-rank">#{idx + 1}</div>
-                <div className="pdf-list-content">
-                  <p className="pdf-list-name">{priority.capabilityName}</p>
-                  <p className="pdf-list-detail">
-                    Current: {priority.current} → Target: {priority.target} (gap: {priority.gap})
+        <div className="slide-body transition-body">
+          <p className="transition-intro">{rationaleIntroFor(topGap)}</p>
+
+          <ol className="transition-list">
+            {topPriorities.map(priority => (
+              <li key={priority.capabilityId} className="transition-item">
+                <span className="transition-icon" aria-hidden="true">
+                  {iconFor(priority.capabilityId)}
+                </span>
+                <div className="transition-content">
+                  <p className="transition-name">{priority.capabilityName}</p>
+                  <div
+                    className="transition-gapbar"
+                    role="img"
+                    aria-label="Relative size of the transformation gap"
+                  >
+                    <span
+                      className="transition-gapbar-fill"
+                      style={{ width: `${gapBarPct(priority.gap)}%` }}
+                    />
+                  </div>
+                  <p className="transition-text">
+                    {transitionFor(priority.capabilityId, priority.gap)}
                   </p>
                 </div>
               </li>
             ))}
-          </ul>
-          {result.priorities.length > 5 && (
-            <p className="pdf-body-small">
-              {result.priorities.length - 5} further capabilities were assessed and are available in the full diagnostic.
-            </p>
-          )}
+          </ol>
+
+          <p className="transition-note">
+            {result.priorities.length > topPriorities.length && (
+              <>
+                <span>Further capabilities were assessed and are available in the full diagnostic.</span>
+                <span className="transition-note-sep">|</span>
+              </>
+            )}
+            <span className="transition-legend">
+              <span className="transition-legend-bar" aria-hidden="true" />
+              Required Transformation Gap
+            </span>
+          </p>
         </div>
 
         <div className="slide-footer">
-          <span className="footer-note">Prioritized by the largest gap between current and target maturity.</span>
+          <span className="footer-note">Indicative starting point for a conversation with DXC — not a fixed roadmap.</span>
           <div className="footer-meta">
             <span>Slide 3</span>
             <span>© 2026 DXC Technology</span>

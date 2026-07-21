@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 3 — Transition Narrative (16:9)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FFAE41;
+    --orange-soft: #fff3e0;
+    --ink: #1d2833;
+    --muted: #6b7683;
+    --faint: #9aa4ae;
+    --line: #e2e5e9;
+    --page-bg: #d8dbe0;
+  }
+
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--page-bg);
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  /* True 16:9 PowerPoint slide, fixed 1280x720 to mirror the real renderer */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    padding: 2.4% 3.4% 2.0%;
+    position: relative;
+  }
+
+  /* ---------- Header ---------- */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1.0%;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .header-titles { display: flex; flex-direction: column; }
+  .header-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 3px;
+  }
+  .header-title { font-size: 1.5rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.4px; }
+  .header-logo { flex-shrink: 0; padding-top: 2px; }
+  .header-logo svg { width: 112px; height: auto; display: block; }
+
+  /* ---------- Transition body (mirrors src/styles/pdf.css) ---------- */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .transition-body {
+    justify-content: flex-start;
+    padding-top: 14px;
+    gap: 14px;
+  }
+  .transition-intro {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    border-left: 4px solid var(--orange);
+    padding-left: 14px;
+  }
+  .transition-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .transition-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .transition-icon {
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.1;
+    margin-top: 1px;
+    font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  }
+  .transition-content { flex: 1; min-width: 0; }
+  .transition-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin: 0;
+  }
+  .transition-gapbar {
+    width: 150px;
+    height: 5px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 4px 0 6px 0;
+  }
+  .transition-gapbar-fill {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    border-radius: 3px;
+  }
+  .transition-text {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--muted);
+    margin: 0;
+    text-align: justify;
+    text-wrap: pretty;
+  }
+  .transition-note {
+    font-size: 11px;
+    color: var(--faint);
+    font-style: italic;
+    margin: 2px 0 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .transition-note-sep { font-style: normal; color: var(--line); }
+  .transition-legend { display: inline-flex; align-items: center; gap: 6px; }
+  .transition-legend-bar {
+    display: inline-block;
+    width: 18px;
+    height: 5px;
+    background: var(--orange);
+    border-radius: 3px;
+  }
+
+  /* ---------- Footer ---------- */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.0%;
+    margin-top: 1.0%;
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .footer-note { font-size: 0.66rem; color: var(--muted); }
+  .footer-meta { font-size: 0.62rem; color: var(--faint); display: flex; gap: 16px; }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <!-- Header -->
+    <div class="slide-header">
+      <div class="header-titles">
+        <div class="header-eyebrow">Indicative Self-Assessment</div>
+        <div class="header-title">What Moving From Current to Target Means</div>
+      </div>
+      <div class="header-logo">
+        <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="rg" cx="-528.1" cy="658" fx="-528.1" fy="658" r="1" gradientTransform="translate(245234.6 54638.5) rotate(-15.8) scale(418.1 -180.8)" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fbb77e"/><stop offset=".2" stop-color="#faa863"/>
+              <stop offset=".3" stop-color="#f9a061"/><stop offset=".6" stop-color="#f47d54"/>
+              <stop offset=".8" stop-color="#b78a99"/><stop offset="1" stop-color="#6d94cd"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#rg)" d="M220.1,60.8c32.9,0,59.6,26.7,59.6,59.5,0,32.8-26.7,59.5-59.6,59.5H61v-24.3h159.1c19.5,0,35.3-15.8,35.3-35.2s-15.8-35.2-35.3-35.2H61v-24.3h159.1ZM798,85h-159.1c-19.5,0-35.3,15.8-35.3,35.2s15.8,35.2,35.3,35.2h159.1v24.3h-159.1c-32.9,0-59.6-26.7-59.6-59.5,0-32.8,26.7-59.5,59.6-59.5h159.1v24.3ZM556.1,85c-26,0-44.2,11.5-63.6,23.7-6.3,4-12.6,7.9-19.3,11.5,6.6,3.6,13,7.5,19.3,11.5,19.3,12.2,37.6,23.7,63.6,23.7v24.3c-33,0-56.1-14.6-76.5-27.4-17-10.7-31.6-19.9-49.5-19.9s-32.6,9.2-49.5,19.9c-20.4,12.8-43.5,27.4-76.5,27.4v-24.3c26,0,44.2-11.5,63.6-23.7,6.3-4,12.6-7.9,19.3-11.5-6.6-3.6-13-7.5-19.3-11.5-19.3-12.2-37.6-23.7-63.6-23.7v-24.3c33,0,56.1,14.6,76.5,27.4,17,10.7,31.6,19.9,49.5,19.9h0c17.9,0,32.6-9.2,49.5-19.9,20.4-12.8,43.5-27.4,76.5-27.4v24.3Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Transition body (WORST CASE: all 'wide' variants, the longest copy) -->
+    <div class="slide-body transition-body">
+      <p class="transition-intro">The capabilities below show the widest distance between where your AI infrastructure is today and where your strategy needs it to be over the next one to three years — which is why they are a tentative, natural place to begin. Much of the groundwork here is still to be laid, and because weak foundations constrain everything built on top of them, establishing these basics first tends to create the most leverage and set the sequence for the work that follows. This is an indicative starting point for a conversation with DXC, not a fixed roadmap.</p>
+
+      <ol class="transition-list">
+        <li class="transition-item">
+          <span class="transition-icon">🎯</span>
+          <div class="transition-content">
+            <p class="transition-name">Strategic Intent &amp; Workload Portfolio</p>
+            <div class="transition-gapbar"><span class="transition-gapbar-fill" style="width:90%"></span></div>
+            <p class="transition-text">Building this capability means establishing, largely from the ground up, the executive ownership, prioritization discipline, and portfolio visibility that connect AI investment to business strategy — so effort stops being scattered experimentation and becomes a governed, outcome-driven portfolio.</p>
+          </div>
+        </li>
+        <li class="transition-item">
+          <span class="transition-icon">⚖️</span>
+          <div class="transition-content">
+            <p class="transition-name">Governance, Risk &amp; Compliance</p>
+            <div class="transition-gapbar"><span class="transition-gapbar-fill" style="width:80%"></span></div>
+            <p class="transition-text">Building this capability means putting in place the accountable ownership, policies, and controls for AI risk that are largely absent today — moving from ad hoc, after-the-fact reviews toward governance that is defined, enforced, and evidenced across the AI lifecycle.</p>
+          </div>
+        </li>
+        <li class="transition-item">
+          <span class="transition-icon">🗄️</span>
+          <div class="transition-content">
+            <p class="transition-name">Data &amp; Knowledge Readiness for AI</p>
+            <div class="transition-gapbar"><span class="transition-gapbar-fill" style="width:80%"></span></div>
+            <p class="transition-text">Building this capability means creating the data ownership, governance, and platform foundations AI depends on — moving from scattered, ungoverned data toward curated, trustworthy data products that are accessible for training and inference.</p>
+          </div>
+        </li>
+        <li class="transition-item">
+          <span class="transition-icon">🚀</span>
+          <div class="transition-content">
+            <p class="transition-name">Inference Platform Engineering &amp; Operations</p>
+            <div class="transition-gapbar"><span class="transition-gapbar-fill" style="width:60%"></span></div>
+            <p class="transition-text">Building this capability means creating the ability to deploy and serve AI in production, which barely exists today — establishing MLOps roles, standardized deployment and serving processes, and a managed inference platform in place of manual, one-off model hosting.</p>
+          </div>
+        </li>
+        <li class="transition-item">
+          <span class="transition-icon">🤝</span>
+          <div class="transition-content">
+            <p class="transition-name">AI Adoption &amp; Business Integration</p>
+            <div class="transition-gapbar"><span class="transition-gapbar-fill" style="width:60%"></span></div>
+            <p class="transition-text">Building this capability means connecting AI to the business where the two sit largely apart today — introducing change management, process redesign, and integration into core systems so AI is adopted in everyday workflows and its value is realized.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="transition-note">
+        <span>Further capabilities were assessed and are available in the full diagnostic.</span>
+        <span class="transition-note-sep">|</span>
+        <span class="transition-legend"><span class="transition-legend-bar"></span> Required Transformation Gap</span>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="slide-footer">
+      <span class="footer-note">Indicative starting point for a conversation with DXC — not a fixed roadmap.</span>
+      <div class="footer-meta">
+        <span>Slide 3</span>
+        <span>© 2026 DXC Technology</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
